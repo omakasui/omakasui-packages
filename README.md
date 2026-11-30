@@ -1,6 +1,6 @@
 # packages
 
-Omakasui's own packages for Omabuntu and Omadeb, one per folder. Each source builds one binary package per product (`omakub-X`, `omadeb-X`), published through apt-omakasui. Third-party software lives in apt-packages.
+Omakasui's own packages, designed for the ecosystem.
 
 | Folder | Packages | What it is |
 | --- | --- | --- |
@@ -20,6 +20,3 @@ docker build --build-arg BASE_IMAGE=ubuntu:24.04 --build-arg SUITE=noble \
 
 CI runs the same steps for every changed package, on noble, resolute and trixie.
 
-## History
-
-`configs/` keeps the history of omadots, which it replaces.
