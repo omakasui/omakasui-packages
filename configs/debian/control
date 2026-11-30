@@ -1,0 +1,38 @@
+Source: omakasui-configs
+Section: misc
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-packages
+
+Package: omakub-configs
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Recommends: bash-completion, xdg-user-dirs
+Description: Default configuration for Omabuntu
+ Defaults for the shell and the command-line and desktop apps of Omabuntu,
+ kept in /usr/share/omakub-configs and updated with the package. Files in
+ home are thin includes or are never written at all: the user's own files
+ always win, and removing the package leaves the session working.
+ .
+ Provides the omakub dotfiles commands (install, customize, status, diff,
+ reset) and an XDG layer with default applications, user directories and
+ desktop entries.
+
+Package: omadeb-configs
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Recommends: bash-completion, xdg-user-dirs
+Description: Default configuration for Omadeb
+ Defaults for the shell and the command-line and desktop apps of Omadeb,
+ kept in /usr/share/omadeb-configs and updated with the package. Files in
+ home are thin includes or are never written at all: the user's own files
+ always win, and removing the package leaves the session working.
+ .
+ Provides the omadeb dotfiles commands (install, customize, status, diff,
+ reset) and an XDG layer with default applications, user directories and
+ desktop entries.

@@ -1,0 +1,11 @@
+omakasui-configs (0.1.0) unstable; urgency=medium
+
+  * Default configuration as a package: thin includes, fallbacks through
+    XDG_CONFIG_DIRS and the environment, copies only where an app offers
+    neither.
+  * dotfiles install, customize, status, diff and reset commands.
+  * Bash layer merged from omadots and Omabuntu.
+  * XDG layer: desktop entries, mimeapps.list, user-dirs.defaults,
+    xdg-terminals.list.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Mon, 30 Nov 2026 12:00:00 +0100
