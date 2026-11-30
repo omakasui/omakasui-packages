@@ -1,0 +1,11 @@
+# Default user directories, relative to $HOME; read by xdg-user-dirs-update
+# through XDG_CONFIG_DIRS. "." points the directory at $HOME itself, so no
+# Desktop, Templates or Public folder is created.
+DESKTOP=.
+DOWNLOAD=Downloads
+TEMPLATES=.
+PUBLICSHARE=.
+DOCUMENTS=Documents
+MUSIC=Music
+PICTURES=Pictures
+VIDEOS=Videos

@@ -1,0 +1,3 @@
+# Git defaults from omakub-configs; settings below override them.
+[include]
+	path = /usr/share/omakub-configs/base/git/config
