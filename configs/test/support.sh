@@ -1,6 +1,7 @@
 #!/bin/bash
-# The checks are called through check(), which shellcheck cannot follow.
-# shellcheck disable=SC2329
+# The checks are called through check(), which shellcheck cannot follow
+# (SC2329, or SC2317 before shellcheck 0.10).
+# shellcheck disable=SC2317,SC2329
 
 # Checks each mechanism of the apps table against the real apps, with the
 # package installed: run inside a container by test/container.sh. Every check
