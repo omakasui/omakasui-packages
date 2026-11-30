@@ -17,7 +17,7 @@ jobs:
       packages: ${{ steps.detect.outputs.packages }}
       builds: ${{ steps.detect.outputs.builds }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -58,7 +58,7 @@ jobs:
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Lint packaging rules
         run: tools/lint "${{ matrix.package }}"
@@ -91,7 +91,7 @@ jobs:
         include: ${{ fromJSON(needs.changes.outputs.builds) }}
     name: build ${{ matrix.package }} (${{ matrix.suite }})
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build
         run: |
@@ -110,7 +110,7 @@ jobs:
             "${{ matrix.package }}/test/container.sh" "${{ matrix.suite }}"
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.package }}-${{ matrix.suite }}
           path: out/*.deb
