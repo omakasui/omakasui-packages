@@ -1,0 +1,4 @@
+# Simple prompt with path in the window/pane title and caret for typing line.
+# starship replaces it in init when installed.
+PS1=$' '
+PS1="\[\e]0;\w\a\]$PS1"

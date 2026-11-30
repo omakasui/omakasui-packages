@@ -20,6 +20,10 @@ alias gcam='git commit -a -m'
 alias gcad='git commit -a --amend'
 alias gfp='git fetch --prune'
 
+if command -v rails &> /dev/null; then
+  alias r='rails'
+fi
+
 if command -v lazygit &> /dev/null; then
   alias lzg='lazygit'
 fi

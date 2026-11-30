@@ -1,0 +1,21 @@
+# Shell defaults: environment, history, aliases, functions, prompt and tools.
+# Sourced by the thin ~/.bashrc; every part checks what it needs before using it.
+
+_configs_bash_dir="${BASH_SOURCE[0]%/*}"
+
+source "$_configs_bash_dir/envs"
+source "$_configs_bash_dir/shell"
+
+for _configs_file in "$_configs_bash_dir"/als/* "$_configs_bash_dir"/fns/*; do
+  # shellcheck disable=SC1090
+  source "$_configs_file"
+done
+
+source "$_configs_bash_dir/prompt"
+source "$_configs_bash_dir/init"
+
+if [[ $- == *i* ]]; then
+  bind -f "$_configs_bash_dir/inputrc"
+fi
+
+unset _configs_bash_dir _configs_file
