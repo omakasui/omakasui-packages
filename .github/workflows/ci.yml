@@ -1,0 +1,116 @@
+# Lint, test and build the packages a change touches, for every suite they
+# list in package.yml. Publishing to apt-omakasui is not wired yet.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      packages: ${{ steps.detect.outputs.packages }}
+      builds: ${{ steps.detect.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: detect
+        name: Find changed packages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          all_packages="$(for file in */package.yml; do dirname "$file"; done)"
+
+          # A change to the shared tooling rebuilds everything.
+          if [[ -z $BASE_SHA || $BASE_SHA == 0000000000000000000000000000000000000000 ]] ||
+            git diff --name-only "$BASE_SHA" HEAD | grep -qE '^(tools/|\.github/|PACKAGING\.md)'; then
+            packages="$all_packages"
+          else
+            packages="$(git diff --name-only "$BASE_SHA" HEAD | cut -d/ -f1 | sort -u | grep -Fxf <(echo "$all_packages") || true)"
+          fi
+
+          declare -A image=([debian13]=debian:trixie [ubuntu2404]=ubuntu:24.04 [ubuntu2604]=ubuntu:26.04)
+          declare -A suite=([debian13]=trixie [ubuntu2404]=noble [ubuntu2604]=resolute)
+          builds="[]"
+          for package in $packages; do
+            for distro in $(yq '.distros[]' "$package/package.yml"); do
+              builds="$(jq -c --arg p "$package" --arg i "${image[$distro]}" --arg s "${suite[$distro]}" \
+                '. + [{package: $p, image: $i, suite: $s}]' <<<"$builds")"
+            done
+          done
+
+          echo "packages=$(jq -R . <<<"$packages" | jq -cs 'map(select(length > 0))')" >>"$GITHUB_OUTPUT"
+          echo "builds=$builds" >>"$GITHUB_OUTPUT"
+
+  check:
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint packaging rules
+        run: tools/lint "${{ matrix.package }}"
+
+      - name: Shellcheck
+        run: |
+          mapfile -t scripts < <(grep -rlE '^#!/bin/(ba)?sh' tools "${{ matrix.package }}" --include='*' || true)
+          shellcheck -x "${scripts[@]}"
+          # Shell layers sourced by bash have no shebang; inherited helpers are held to errors only.
+          if [[ -d ${{ matrix.package }}/share ]]; then
+            mapfile -t layers < <(find "${{ matrix.package }}/share" -path '*/bash/*' -type f)
+            if ((${#layers[@]} > 0)); then
+              shellcheck -s bash -S error "${layers[@]}"
+            fi
+          fi
+
+      - name: Unit tests
+        run: |
+          if [[ -x ${{ matrix.package }}/test/run.sh ]]; then
+            "${{ matrix.package }}/test/run.sh"
+          fi
+
+  build:
+    needs: [changes, check]
+    if: needs.changes.outputs.builds != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.changes.outputs.builds) }}
+    name: build ${{ matrix.package }} (${{ matrix.suite }})
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          docker build \
+            --build-arg BASE_IMAGE="${{ matrix.image }}" \
+            --build-arg SUITE="${{ matrix.suite }}" \
+            --output "type=local,dest=out" \
+            "${{ matrix.package }}"
+
+      - name: Lint built packages
+        run: tools/lint --deb out/*.deb
+
+      - name: Support checks
+        run: |
+          if [[ -x ${{ matrix.package }}/test/container.sh ]]; then
+            "${{ matrix.package }}/test/container.sh" "${{ matrix.suite }}"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.package }}-${{ matrix.suite }}
+          path: out/*.deb

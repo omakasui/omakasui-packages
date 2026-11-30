@@ -1,0 +1,10 @@
+# Build output
+out/
+*.deb
+*/debian/.debhelper/
+*/debian/files
+*/debian/*.substvars
+*/debian/*.debhelper.log
+*/debian/debhelper-build-stamp
+*/debian/omakub-*/
+*/debian/omadeb-*/

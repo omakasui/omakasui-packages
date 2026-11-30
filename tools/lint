@@ -1,0 +1,177 @@
+#!/bin/bash
+# Checks the packaging rules of PACKAGING.md (1 to 5).
+#
+#   tools/lint                  every package folder
+#   tools/lint configs          one package
+#   tools/lint --deb <file>...  built packages: installed paths and maintainer
+
+set -euo pipefail
+
+repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
+maintainer="Luca Pattocchio <omakasui@lucapattocchio.dev>"
+keyring_package="omakasui-core-archive-keyring"
+# Packages whose epoch is already published; nobody else gets one.
+epoch_packages="nvim zellij"
+errors=0
+
+error() {
+  echo "$1: $2" >&2
+  errors=$((errors + 1))
+}
+
+package_dirs() {
+  local file
+
+  for file in "$repo_dir"/*/package.yml; do
+    basename "$(dirname "$file")"
+  done
+}
+
+# Rule 1: binary packages carry a product name.
+check_names() {
+  local pkg="$1"
+  local name
+
+  while read -r name; do
+    if [[ $name =~ ^(omakub|omadeb)(-[a-z0-9-]+)?$ || $name == "$keyring_package" ]]; then
+      continue
+    fi
+    error "$pkg" "binary package '$name' must be named omakub-X or omadeb-X (rule 1)"
+  done < <(awk '/^Package:/ {print $2}' "$repo_dir/$pkg/debian/control")
+
+  if ! grep -qx "Source: omakasui-$pkg" "$repo_dir/$pkg/debian/control"; then
+    error "$pkg" "Source must be omakasui-$pkg (rule 1)"
+  fi
+}
+
+# Rule 2: every command declares its summary.
+check_commands() {
+  local pkg="$1"
+  local command
+
+  if [[ ! -d $repo_dir/$pkg/bin ]]; then
+    return
+  fi
+
+  for command in "$repo_dir/$pkg"/bin/*; do
+    if ! grep -q '^# omakub:summary=' "$command"; then
+      error "$pkg" "${command#"$repo_dir"/} has no '# omakub:summary=' (rule 2)"
+    fi
+    if [[ ! -x $command ]]; then
+      error "$pkg" "${command#"$repo_dir"/} is not executable (rule 2)"
+    fi
+  done
+}
+
+# Rule 3: X.Y.Z in the changelog, no revision, no new epoch, no suite suffix.
+check_version() {
+  local pkg="$1"
+  local version
+
+  version="$(dpkg-parsechangelog -l "$repo_dir/$pkg/debian/changelog" -S Version)"
+
+  if [[ $version == *:* && " $epoch_packages " != *" $pkg "* ]]; then
+    error "$pkg" "version $version has an epoch (rule 3)"
+  fi
+
+  if [[ ! ${version#*:} =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    error "$pkg" "version $version must be X.Y.Z; the build adds +<suite> (rule 3)"
+  fi
+}
+
+# Rule 4: layout, format, debhelper, maintainer.
+check_layout() {
+  local pkg="$1"
+  local dir="$repo_dir/$pkg"
+  local file
+
+  for file in debian/control debian/changelog debian/rules debian/copyright debian/source/format package.yml Dockerfile README.md; do
+    if [[ ! -f $dir/$file ]]; then
+      error "$pkg" "missing $file (rule 4)"
+    fi
+  done
+
+  if [[ $(cat "$dir/debian/source/format" 2>/dev/null) != "3.0 (native)" ]]; then
+    error "$pkg" "debian/source/format must be '3.0 (native)' (rule 4)"
+  fi
+
+  if ! grep -q 'debhelper-compat (= 13)' "$dir/debian/control"; then
+    error "$pkg" "Build-Depends must use debhelper-compat (= 13) (rule 4)"
+  fi
+
+  if ! grep -qxF "Maintainer: $maintainer" "$dir/debian/control"; then
+    error "$pkg" "Maintainer must be $maintainer (rule 4)"
+  fi
+
+  if [[ -f $dir/debian/compat ]]; then
+    error "$pkg" "debian/compat is replaced by debhelper-compat (rule 4)"
+  fi
+}
+
+# Rule 5: maintainer scripts never touch home.
+check_maintainer_scripts() {
+  local pkg="$1"
+  local script
+
+  for script in "$repo_dir/$pkg"/debian/*.{preinst,postinst,prerm,postrm} "$repo_dir/$pkg"/debian/{preinst,postinst,prerm,postrm}; do
+    if [[ ! -f $script ]]; then
+      continue
+    fi
+    # shellcheck disable=SC2016 # literal patterns
+    if grep -nE '\$HOME|\$\{HOME|~/|/home/' "$script" >&2; then
+      error "$pkg" "${script#"$repo_dir"/} refers to a home directory (rule 5)"
+    fi
+  done
+}
+
+check_deb() {
+  local deb="$1"
+  local name package_maintainer
+
+  name="$(dpkg-deb -f "$deb" Package)"
+  package_maintainer="$(dpkg-deb -f "$deb" Maintainer)"
+
+  if [[ $name != "$keyring_package" ]] && dpkg-deb -c "$deb" | grep -i omakasui >&2; then
+    error "$name" "installs paths named omakasui (rule 1)"
+  fi
+
+  if [[ $package_maintainer != "$maintainer" ]]; then
+    error "$name" "Maintainer is '$package_maintainer' (rule 4)"
+  fi
+
+  if dpkg-deb -c "$deb" | awk '{print $6}' | grep -E '^\./(home|root)/' >&2; then
+    error "$name" "ships files in a home directory (rule 5)"
+  fi
+}
+
+if [[ ${1:-} == "--deb" ]]; then
+  shift
+  for deb in "$@"; do
+    check_deb "$deb"
+  done
+else
+  if (($# > 0)); then
+    packages=("$@")
+  else
+    mapfile -t packages < <(package_dirs)
+  fi
+
+  for pkg in "${packages[@]}"; do
+    if [[ ! -f $repo_dir/$pkg/package.yml ]]; then
+      error "$pkg" "not a package folder (no package.yml)"
+      continue
+    fi
+
+    check_names "$pkg"
+    check_commands "$pkg"
+    check_version "$pkg"
+    check_layout "$pkg"
+    check_maintainer_scripts "$pkg"
+  done
+fi
+
+if ((errors > 0)); then
+  echo "$errors problem(s)" >&2
+  exit 1
+fi
+echo "lint: ok"
