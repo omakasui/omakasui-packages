@@ -1,1 +1,0 @@
-for a in $DOTFILES_PATH/bash/als/*; do source "$a"; done
