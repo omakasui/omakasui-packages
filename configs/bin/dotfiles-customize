@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# omakub:summary=Take over a default to change it: a copy for fallbacks, the thin file for includes
+# omakub:args=<app> [--dry-run]
+# omakub:examples=omakub dotfiles customize starship
+
+set -euo pipefail
+
+command_name="${0##*/}"
+product="${command_name%%-*}"
+# Installed as /usr/lib/<product>/bin/<product>-dotfiles-*, next to /usr/lib/<product>-configs.
+# shellcheck source=../lib/dotfiles.sh
+source "$(dirname -- "$(readlink -f -- "$0")")/../../$product-configs/dotfiles.sh"
+dotfiles_init "$0"
+
+name=""
+
+for argument in "$@"; do
+  case $argument in
+    --dry-run) DRY_RUN=true ;;
+    -h | --help)
+      echo "Usage: $product dotfiles customize <app> [--dry-run]"
+      echo "Apps: ${APP_NAMES[*]}"
+      exit 0
+      ;;
+    -*) echo "Error: unknown option $argument" >&2; exit 2 ;;
+    *) name="$argument" ;;
+  esac
+done
+
+require_app "$name"
+customize_app "$name"

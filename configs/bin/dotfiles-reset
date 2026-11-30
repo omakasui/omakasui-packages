@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# omakub:summary=Put an app back on its default, after backing up your file
+# omakub:args=<app> [--yes] [--dry-run]
+# omakub:examples=omakub dotfiles reset alacritty | omakub dotfiles reset git --dry-run
+
+set -euo pipefail
+
+command_name="${0##*/}"
+product="${command_name%%-*}"
+# Installed as /usr/lib/<product>/bin/<product>-dotfiles-*, next to /usr/lib/<product>-configs.
+# shellcheck source=../lib/dotfiles.sh
+source "$(dirname -- "$(readlink -f -- "$0")")/../../$product-configs/dotfiles.sh"
+dotfiles_init "$0"
+
+name=""
+
+for argument in "$@"; do
+  case $argument in
+    --yes) ASSUME_YES=true ;;
+    --dry-run) DRY_RUN=true ;;
+    -h | --help)
+      echo "Usage: $product dotfiles reset <app> [--yes] [--dry-run]"
+      echo "Apps: ${APP_NAMES[*]}"
+      exit 0
+      ;;
+    -*) echo "Error: unknown option $argument" >&2; exit 2 ;;
+    *) name="$argument" ;;
+  esac
+done
+
+require_app "$name"
+
+if ! confirm "Reset $name to the default? Your file is backed up first."; then
+  echo "Cancelled."
+  exit 1
+fi
+
+reset_app "$name"

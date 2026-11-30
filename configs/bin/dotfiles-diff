@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# omakub:summary=Show how your file differs from the default it started from
+# omakub:args=<app>
+
+set -euo pipefail
+
+command_name="${0##*/}"
+product="${command_name%%-*}"
+# Installed as /usr/lib/<product>/bin/<product>-dotfiles-*, next to /usr/lib/<product>-configs.
+# shellcheck source=../lib/dotfiles.sh
+source "$(dirname -- "$(readlink -f -- "$0")")/../../$product-configs/dotfiles.sh"
+dotfiles_init "$0"
+
+if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
+  echo "Usage: $product dotfiles diff <app>"
+  echo "Apps: ${APP_NAMES[*]}"
+  exit 0
+fi
+
+require_app "${1:-}"
+diff_app "$1"

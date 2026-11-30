@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# omakub:summary=Create the thin config files that are missing, never overwriting yours
+# omakub:args=[--only <app,...>|--none] [--dry-run]
+# omakub:examples=omakub dotfiles install | omakub dotfiles install --only bash,git | omakub dotfiles install --none
+
+set -euo pipefail
+
+command_name="${0##*/}"
+product="${command_name%%-*}"
+# Installed as /usr/lib/<product>/bin/<product>-dotfiles-*, next to /usr/lib/<product>-configs.
+# shellcheck source=../lib/dotfiles.sh
+source "$(dirname -- "$(readlink -f -- "$0")")/../../$product-configs/dotfiles.sh"
+dotfiles_init "$0"
+
+selected=""
+none=false
+
+while (( $# > 0 )); do
+  case $1 in
+    --only)
+      selected="${2:-}"
+      shift 2 || { echo "Error: --only needs a list of apps" >&2; exit 2; }
+      ;;
+    --none) none=true; shift ;;
+    --dry-run) DRY_RUN=true; shift ;;
+    -h | --help)
+      echo "Usage: $product dotfiles install [--only <app,...>|--none] [--dry-run]"
+      echo "Apps: ${APP_NAMES[*]}"
+      exit 0
+      ;;
+    *) echo "Error: unknown option $1" >&2; exit 2 ;;
+  esac
+done
+
+if [[ $none == true ]]; then
+  echo "Nothing written. Defaults found through XDG_CONFIG_DIRS or the environment"
+  echo "still apply until you create your own file; $product dotfiles status shows them."
+  exit 0
+fi
+
+if [[ -n $selected ]]; then
+  IFS=',' read -r -a apps <<<"$selected"
+  for name in "${apps[@]}"; do
+    require_app "$name"
+  done
+else
+  apps=("${APP_NAMES[@]}")
+fi
+
+for name in "${apps[@]}"; do
+  install_app "$name"
+done

@@ -1,0 +1,47 @@
+#!/bin/bash
+# Lays out one product's package under a root directory:
+#   ./stage omakub debian/omakub-configs     (debian/rules)
+#   ./stage omadeb /tmp/root                 (tests)
+# It is the only map from this source tree to installed paths.
+
+set -euo pipefail
+
+if (( $# != 2 )) || [[ $1 != "omakub" && $1 != "omadeb" ]]; then
+  echo "Usage: stage <omakub|omadeb> <root>" >&2
+  exit 2
+fi
+
+product="$1"
+root="$2"
+source_dir="$(dirname -- "$(readlink -f -- "$0")")"
+share_dir="$root/usr/share/$product-configs"
+command_dir="$root/usr/lib/$product/bin"
+
+# Shared files and the product's own files must not overlap.
+conflicts="$(comm -12 \
+  <(cd "$source_dir/share/common" && find . -type f | sort) \
+  <(cd "$source_dir/share/$product" && find . -type f | sort))"
+if [[ -n $conflicts ]]; then
+  echo "Error: files in both share/common and share/$product:" >&2
+  echo "$conflicts" >&2
+  exit 1
+fi
+
+mkdir -p "$share_dir"
+cp -a "$source_dir/share/common/." "$share_dir/"
+cp -a "$source_dir/share/$product/." "$share_dir/"
+
+install -D -m 0644 "$source_dir/lib/dotfiles.sh" "$root/usr/lib/$product-configs/dotfiles.sh"
+
+# Commands carry the product's metadata key (# omakub: or # omadeb:).
+mkdir -p "$command_dir"
+for command in "$source_dir"/bin/*; do
+  target="$command_dir/$product-${command##*/}"
+  sed -E "/^# omakub:/ s/omakub/$product/g" "$command" >"$target"
+  chmod 0755 "$target"
+done
+
+install -D -m 0755 "$source_dir/lib/environment-generator" \
+  "$root/usr/lib/systemd/user-environment-generators/60-$product-configs"
+install -D -m 0644 "$source_dir/lib/profile.d/$product-configs.sh" \
+  "$root/etc/profile.d/$product-configs.sh"
