@@ -1,0 +1,127 @@
+#!/bin/bash
+# Checks that every Depends and Recommends of the built packages resolves on
+# a suite, with the distro and both Omakasui archives enabled: a package name
+# that does not exist there would only show up on a user's machine.
+#
+#   tools/check-deps <noble|resolute|trixie> <deb>...
+#
+# Only the packages of the suite's product are checked (omakub on Ubuntu,
+# omadeb on Debian). Every package declared in this repo counts as available,
+# built here or not: the monorepo publishes them together.
+
+set -euo pipefail
+
+declare -A IMAGE=([noble]=ubuntu:24.04 [resolute]=ubuntu:26.04 [trixie]=debian:trixie)
+declare -A PRODUCT=([noble]=omakub [resolute]=omakub [trixie]=omadeb)
+
+suite="${1:?usage: check-deps <suite> <deb>...}"
+shift
+
+if [[ -z ${IMAGE[$suite]:-} ]]; then
+  echo "unknown suite: $suite" >&2
+  exit 1
+fi
+
+product="${PRODUCT[$suite]}"
+repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
+debs_dir="$(mktemp -d)"
+trap 'rm -rf "$debs_dir"' EXIT
+
+for deb in "$@"; do
+  name="$(dpkg-deb -f "$deb" Package)"
+  if [[ $name == "$product" || $name == "$product"-* ]]; then
+    cp "$deb" "$debs_dir/"
+  fi
+done
+
+if [[ -z $(ls -A "$debs_dir") ]]; then
+  echo "check-deps: no $product packages to check for $suite"
+  exit 0
+fi
+
+repo_packages="$(awk '
+  /^Package:/ { print $2 }
+  /^Provides:/ { for (i = 2; i <= NF; i++) { gsub(",", "", $i); print $i } }
+' "$repo_dir"/*/debian/control | sort -u | tr '\n' ' ')"
+
+docker run --rm -i -v "$debs_dir:/debs:ro" -e SUITE="$suite" -e REPO_PACKAGES="$repo_packages" \
+  "${IMAGE[$suite]}" bash <<'EOF'
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update -qq >/dev/null
+apt-get install -y -qq --no-install-recommends ca-certificates curl >/dev/null 2>&1
+
+# The keyring packages ship the signing keys and the sources of both archives.
+curl -fsSL -o /tmp/archive.deb "https://packages.omakasui.org/omakasui-archive-keyring/$SUITE.deb"
+curl -fsSL -o /tmp/core.deb "https://core.omakasui.org/omakasui-core-archive-keyring/$SUITE.deb"
+apt-get install -y -qq /tmp/archive.deb /tmp/core.deb >/dev/null 2>&1
+apt-get update -qq >/dev/null
+
+declare -A local_names=()
+for name in $REPO_PACKAGES; do
+  local_names[$name]=1
+done
+for deb in /debs/*.deb; do
+  local_names[$(dpkg-deb -f "$deb" Package)]=1
+  provides="$(dpkg-deb -f "$deb" Provides)"
+  for provided in ${provides//,/ }; do
+    local_names[$provided]=1
+  done
+done
+
+# Output is read whole before matching: grep -q closing a pipe early would
+# kill apt-cache with SIGPIPE and fail the pipeline.
+available() {
+  local name="$1"
+  local policy reverse_provides
+
+  if [[ -n ${local_names[$name]:-} ]]; then
+    return 0
+  fi
+
+  policy="$(apt-cache policy "$name" 2>/dev/null)"
+  if [[ $policy =~ Candidate:\ [^\(] ]]; then
+    return 0
+  fi
+
+  # A virtual package counts when something provides it.
+  reverse_provides="$(apt-cache showpkg "$name" 2>/dev/null | sed -n '/^Reverse Provides:/,$p' | tail -n +2)"
+  [[ -n $reverse_provides ]]
+}
+
+failures=0
+for deb in /debs/*.deb; do
+  package="$(dpkg-deb -f "$deb" Package)"
+
+  for field in Depends Recommends; do
+    value="$(dpkg-deb -f "$deb" "$field")"
+    IFS=',' read -ra groups <<<"$value"
+
+    for group in "${groups[@]}"; do
+      satisfied=false
+      IFS='|' read -ra alternatives <<<"$group"
+
+      for alternative in "${alternatives[@]}"; do
+        read -r name _ <<<"$alternative"
+        name="${name%%:*}"
+        if [[ -n $name ]] && available "$name"; then
+          satisfied=true
+          break
+        fi
+      done
+
+      if [[ $satisfied == false ]]; then
+        group="$(echo "$group" | xargs)"
+        echo "$SUITE: $package $field '$group' does not resolve"
+        failures=$((failures + 1))
+      fi
+    done
+  done
+done
+
+if ((failures > 0)); then
+  exit 1
+fi
+echo "check-deps: $SUITE ok"
+EOF

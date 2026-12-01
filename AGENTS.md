@@ -24,6 +24,7 @@ tools/lint
 shellcheck -x <changed scripts>
 <pkg>/test/run.sh
 <pkg>/test/container.sh <suite>   # when the package has it
+tools/check-deps <suite> <debs>   # after building, when Depends or Recommends change
 ```
 
 ## Commits

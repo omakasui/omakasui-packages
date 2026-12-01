@@ -104,6 +104,9 @@ jobs:
       - name: Lint built packages
         run: tools/lint --deb out/*.deb
 
+      - name: Dependencies resolve
+        run: tools/check-deps "${{ matrix.suite }}" out/*.deb
+
       - name: Support checks
         run: |
           if [[ -x ${{ matrix.package }}/test/container.sh ]]; then
