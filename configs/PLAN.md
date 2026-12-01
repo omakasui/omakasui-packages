@@ -38,5 +38,6 @@ Status of the package against the 2.0 plan (phase A), and what is left for the n
 
 See [PACKAGING.md](../PACKAGING.md), "Bringing a package in".
 
-- [ ] `omadots`: moving once this monorepo is on GitHub, then archived (nothing installs it).
+- [x] `omadots`: moving, README notice and description since 2026-12-01.
+- [ ] `omadots`: archived (nothing installs it; `omakasui.org/omadots` still serves its `boot.sh`).
 - [ ] `omakasui-zellij`: moving at 2.0-rc, archived when the 1.x archive stops publishing `omakub-zellij`.
