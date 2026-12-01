@@ -1,0 +1,12 @@
+#!/bin/sh
+# Drops the removed manager settings; sysctl values stay until reboot.
+
+set -e
+
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+  systemctl daemon-reload || true
+fi
+
+#DEBHELPER#
+
+exit 0

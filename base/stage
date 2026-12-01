@@ -1,0 +1,42 @@
+#!/bin/bash
+# Copies the system files of one product into a destination root: the single
+# map from this tree to installed paths, used by debian/rules and the tests.
+#
+#   ./stage omakub debian/omakub-base
+
+set -euo pipefail
+
+product="${1:?usage: stage <omakub|omadeb> <destination>}"
+destination="${2:?usage: stage <omakub|omadeb> <destination>}"
+source_dir="$(dirname -- "$(readlink -f -- "$0")")/share"
+
+case $product in
+  omakub | omadeb) ;;
+  *)
+    echo "unknown product: $product" >&2
+    exit 1
+    ;;
+esac
+
+place() {
+  local file="$1"
+  local target="$2"
+
+  install -D -m 0644 "$source_dir/$file" "$destination/$target"
+}
+
+# Drop-ins under /usr/lib: the admin's files in /etc still win.
+place common/systemd/faster-shutdown-manager.conf "usr/lib/systemd/system.conf.d/10-$product-faster-shutdown.conf"
+place common/systemd/faster-shutdown-user.conf "usr/lib/systemd/system/user@.service.d/10-$product-faster-shutdown.conf"
+place common/systemd/nofile.conf "usr/lib/systemd/system.conf.d/99-$product-nofile.conf"
+place common/systemd/nofile.conf "usr/lib/systemd/user.conf.d/99-$product-nofile.conf"
+place common/sysctl.d/file-watchers.conf "usr/lib/sysctl.d/90-$product-file-watchers.conf"
+place common/sysctl.d/tcp-mtu-probing.conf "usr/lib/sysctl.d/90-$product-tcp-mtu-probing.conf"
+place common/modprobe.d/hid-apple.conf "usr/lib/modprobe.d/$product-hid-apple.conf"
+
+# Firefox reads policies only from /etc, so this one is a conffile.
+place common/firefox/policies.json etc/firefox/policies/policies.json
+
+if [[ $product == omakub ]]; then
+  place omakub/apt/no-snapd "etc/apt/preferences.d/$product-no-snapd"
+fi

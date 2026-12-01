@@ -1,0 +1,14 @@
+#!/bin/sh
+# Applies the drop-ins now instead of at the next boot. Containers and
+# chroots have no running systemd: there the next boot applies them.
+
+set -e
+
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+  systemctl daemon-reload || true
+  systemctl restart systemd-sysctl.service || true
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,11 @@
+omakasui-base (0.1.0) unstable; urgency=medium
+
+  * omakub and omadeb metapackages: base and desktop module as dependencies,
+    configs, Docker, login and boot modules as recommendations.
+  * omakub-base and omadeb-base: the tools the product commands need, the
+    default apps and build dependencies as recommendations.
+  * System settings as drop-ins in /usr/lib instead of copies in /etc:
+    faster shutdown, open-file limit, inotify watches, TCP MTU probing,
+    hid_apple function keys; Firefox policies; snapd pin on Omabuntu.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Tue, 01 Dec 2026 12:00:00 +0100

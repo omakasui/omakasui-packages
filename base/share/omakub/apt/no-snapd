@@ -1,0 +1,4 @@
+# Snap is removed on install; this keeps apt from bringing snapd back.
+Package: snapd
+Pin: release a=*
+Pin-Priority: -10
