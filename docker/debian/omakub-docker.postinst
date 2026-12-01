@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -e
+
+if [ "$1" = configure ]; then
+  # First install only: Docker starts on demand through its socket instead of
+  # at boot, where docker.service waits for network-online.target. Later the
+  # admin's choice stands. deb-systemd-helper records the state that Docker's
+  # own maintainer scripts check on upgrade, and works without a running
+  # systemd, as in chroots and image builds.
+  if [ -z "$2" ]; then
+    deb-systemd-helper disable docker.service >/dev/null || true
+    deb-systemd-helper enable docker.socket >/dev/null || true
+  fi
+
+  if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    systemctl try-reload-or-restart systemd-resolved.service || true
+  fi
+fi
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,44 @@
+Source: omakasui-docker
+Section: admin
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-packages
+
+Package: omakub-docker
+Architecture: all
+Multi-Arch: foreign
+Depends: docker-ce | docker.io,
+         init-system-helpers,
+         ${misc:Depends}
+Recommends: docker-buildx-plugin | docker-buildx,
+            docker-compose-plugin | docker-compose-v2 | docker-compose,
+            lazydocker,
+            ufw-docker
+Description: Docker settings for Omabuntu
+ Capped container logs, container DNS through the host's resolver, and
+ Docker started on demand by its socket instead of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omakub setup sudoless-docker.
+
+Package: omadeb-docker
+Architecture: all
+Multi-Arch: foreign
+Depends: docker-ce | docker.io,
+         init-system-helpers,
+         ${misc:Depends}
+Recommends: docker-buildx-plugin | docker-buildx,
+            docker-compose-plugin | docker-compose-v2 | docker-compose,
+            lazydocker,
+            ufw-docker
+Description: Docker settings for Omadeb
+ Capped container logs, container DNS through the host's resolver, and
+ Docker started on demand by its socket instead of at boot.
+ .
+ Nobody joins the docker group, which is root-equivalent: Docker runs
+ through sudo or polkit. Sudoless Docker is an explicit choice, behind a
+ warning: omadeb setup sudoless-docker.

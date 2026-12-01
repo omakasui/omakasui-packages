@@ -1,0 +1,19 @@
+#!/bin/sh
+# On purge the conffiles are gone: resolved closes the extra stub listener.
+
+set -e
+
+if [ -d /run/systemd/system ]; then
+  case "$1" in
+    remove)
+      systemctl daemon-reload || true
+      ;;
+    purge)
+      systemctl try-reload-or-restart systemd-resolved.service || true
+      ;;
+  esac
+fi
+
+#DEBHELPER#
+
+exit 0

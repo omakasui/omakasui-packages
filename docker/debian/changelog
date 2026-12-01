@@ -1,0 +1,9 @@
+omakasui-docker (0.1.0) unstable; urgency=medium
+
+  * Docker settings as a package instead of omakub setup docker: daemon.json
+    with capped logs and host DNS, and the resolved stub listener for it.
+  * On first install Docker starts on demand: docker.socket enabled,
+    docker.service disabled, so the boot no longer waits for the network.
+  * The user is no longer added to the docker group.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Tue, 01 Dec 2026 12:00:00 +0100

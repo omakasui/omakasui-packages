@@ -1,0 +1,31 @@
+#!/bin/bash
+# Copies the files of one product into a destination root: the single map
+# from this tree to installed paths, used by debian/rules and the tests.
+#
+#   ./stage omakub debian/omakub-docker
+
+set -euo pipefail
+
+product="${1:?usage: stage <omakub|omadeb> <destination>}"
+destination="${2:?usage: stage <omakub|omadeb> <destination>}"
+source_dir="$(dirname -- "$(readlink -f -- "$0")")/share"
+
+case $product in
+  omakub | omadeb) ;;
+  *)
+    echo "unknown product: $product" >&2
+    exit 1
+    ;;
+esac
+
+place() {
+  local file="$1"
+  local target="$2"
+
+  install -D -m 0644 "$source_dir/$file" "$destination/$target"
+}
+
+# daemon.json sends container DNS to the resolved stub this drop-in opens:
+# both are conffiles, so removing the package keeps them together until purge.
+place daemon.json etc/docker/daemon.json
+place resolved-docker-dns.conf "etc/systemd/resolved.conf.d/20-$product-docker-dns.conf"

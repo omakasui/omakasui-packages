@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# ./stage is the single map from the source tree to installed paths; the
+# tests use it too, so what they check is what the packages ship.
+override_dh_auto_install:
+	./stage omakub debian/omakub-docker
+	./stage omadeb debian/omadeb-docker
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	test/run.sh
+endif
