@@ -1,0 +1,6 @@
+omakasui-gdm (0.1.0) unstable; urgency=medium
+
+  * Provisional package: the gdm dependencies of Omabuntu and Omadeb,
+    so the omakub and omadeb metapackages can name the module.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Tue, 01 Dec 2026 12:00:00 +0100

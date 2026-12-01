@@ -1,0 +1,6 @@
+debian/omakub-plymouth
+debian/omadeb-plymouth
+debian/.debhelper
+debian/files
+debian/*.substvars
+debian/*debhelper*

@@ -1,0 +1,52 @@
+Source: omakasui-gnome
+Section: metapackages
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-packages
+
+Package: omakub-gnome
+Architecture: all
+Multi-Arch: foreign
+Provides: omakub-desktop
+Depends: gnome-shell,
+         ${misc:Depends}
+Recommends: gir1.2-clutter-1.0,
+            gir1.2-gtop-2.0,
+            gnome-shell-extension-manager,
+            gnome-software-plugin-flatpak,
+            gnome-sushi,
+            gnome-tweaks,
+            nautilus-open-any-terminal,
+            python3-nautilus
+Description: GNOME desktop module for Omabuntu
+ The GNOME packages Omabuntu relies on. Provides omakub-desktop.
+ .
+ For now it carries only dependencies: settings, extensions and the GNOME
+ side of the omakub commands move here next.
+
+Package: omadeb-gnome
+Architecture: all
+Multi-Arch: foreign
+Provides: omadeb-desktop
+Depends: gnome-shell,
+         ${misc:Depends}
+Recommends: gir1.2-clutter-1.0,
+            gir1.2-gtop-2.0,
+            gnome-shell-extension-manager,
+            gnome-software-plugin-flatpak,
+            gnome-sushi,
+            gnome-tweaks,
+            nautilus-open-any-terminal,
+            python3-nautilus,
+            yaru-theme-gnome-shell,
+            yaru-theme-gtk,
+            yaru-theme-icon,
+            yaru-theme-sound
+Description: GNOME desktop module for Omadeb
+ The GNOME packages Omadeb relies on. Provides omadeb-desktop.
+ .
+ For now it carries only dependencies: settings, extensions and the GNOME
+ side of the omadeb commands move here next.

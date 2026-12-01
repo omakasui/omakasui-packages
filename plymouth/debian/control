@@ -1,0 +1,31 @@
+Source: omakasui-plymouth
+Section: metapackages
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-packages
+
+Package: omakub-plymouth
+Architecture: all
+Multi-Arch: foreign
+Depends: plymouth,
+         ${misc:Depends}
+Description: Boot splash module for Omabuntu
+ The boot splash of Omabuntu.
+ .
+ For now it carries only dependencies: the theme moves here next, as a
+ plymouth alternative instead of a copy in /usr/share.
+
+Package: omadeb-plymouth
+Architecture: all
+Multi-Arch: foreign
+Depends: plymouth,
+         ${misc:Depends}
+Recommends: plymouth-themes
+Description: Boot splash module for Omadeb
+ The boot splash of Omadeb.
+ .
+ For now it carries only dependencies: the theme moves here next, as a
+ plymouth alternative instead of a copy in /usr/share.

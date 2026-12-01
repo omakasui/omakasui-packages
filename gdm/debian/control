@@ -1,0 +1,32 @@
+Source: omakasui-gdm
+Section: metapackages
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-packages
+
+Package: omakub-gdm
+Architecture: all
+Multi-Arch: foreign
+Provides: omakub-login
+Depends: gdm3,
+         ${misc:Depends}
+Description: GDM login module for Omabuntu
+ The login screen of Omabuntu. Provides omakub-login.
+ .
+ For now it carries only dependencies: the branded greeter moves here next,
+ as dconf snippets instead of edits to GDM's own files.
+
+Package: omadeb-gdm
+Architecture: all
+Multi-Arch: foreign
+Provides: omadeb-login
+Depends: gdm3,
+         ${misc:Depends}
+Description: GDM login module for Omadeb
+ The login screen of Omadeb. Provides omadeb-login.
+ .
+ For now it carries only dependencies: the branded greeter moves here next,
+ as dconf snippets instead of edits to GDM's own files.
