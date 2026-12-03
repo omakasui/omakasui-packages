@@ -30,9 +30,11 @@ jobs:
         run: |
           all_packages="$(for file in */package.yml; do dirname "$file"; done)"
 
-          # A change to the shared tooling rebuilds everything.
+          # A change to the shared tooling rebuilds everything; the product
+          # comparison has its own workflow and builds nothing.
           if [[ -z $BASE_SHA || $BASE_SHA == 0000000000000000000000000000000000000000 ]] ||
-            git diff --name-only "$BASE_SHA" HEAD | grep -qE '^(tools/|\.github/|PACKAGING\.md)'; then
+            git diff --name-only "$BASE_SHA" HEAD | grep -vE '^(tools/product-diff|\.github/workflows/product-diff\.yml)' |
+            grep -qE '^(tools/|\.github/|PACKAGING\.md)'; then
             packages="$all_packages"
           else
             packages="$(git diff --name-only "$BASE_SHA" HEAD | cut -d/ -f1 | sort -u | grep -Fxf <(echo "$all_packages") || true)"

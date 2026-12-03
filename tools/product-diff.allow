@@ -1,0 +1,78 @@
+# Differences between Omabuntu and Omadeb that are wanted, read by
+# tools/product-diff. One "<kind> <glob>" per line: kind is differ,
+# only-omakub, only-omadeb or * for any; paths use the Omadeb names.
+# Every group says why: a difference without a reason is drift.
+
+# Each product has its own migration series, starting at different dates.
+* migrations/*
+
+# Branding: name, logo, license file, README and agent notes.
+differ AGENTS.md
+differ README.md
+differ logo.svg
+differ logo.txt
+only-omadeb LICENSE
+differ bin/omadeb-branding-name
+only-omakub themes/*/backgrounds/omadeb.png
+
+# Ubuntu only: release upgrades between LTS releases.
+only-omakub bin/omadeb-update-release
+only-omakub bin/omadeb-update-release-pending
+only-omakub install/release-upgrade/*
+only-omakub install/config/release-upgrades.sh
+differ bin/omadeb-update-perform
+differ bin/omadeb-update-keyring
+differ install/config/all.sh
+
+# Ubuntu only: snap removal, PPAs for Firefox and Chromium. Omadeb takes
+# Firefox from Mozilla's repository and Chromium from Debian.
+only-omakub install/packaging/remove-snap.sh
+only-omakub install/packaging/chromium.sh
+differ install/packaging/all.sh
+only-omakub default/apt-sources/mozillateam.*
+only-omakub default/apt-sources/xtradeb.*
+only-omadeb default/apt-sources/mozilla.*
+differ bin/omadeb-install-browser-firefox
+
+# Ubuntu only: migration from the original Omakub.
+only-omakub migrate.sh
+only-omakub install/migrate/*
+
+# Distro: repository URLs, codename, mirrors, preflight checks, base packages,
+# default wallpaper, help links.
+differ boot.sh
+differ default/apt-sources/docker.sources
+differ default/apt-sources/tailscale.sources
+differ bin/omadeb-refresh-apt
+differ bin/omadeb-version-codename
+differ install/helpers/mirror.sh
+differ install/preflight/guard.sh
+differ install/omadeb-base.packages
+differ install/post-install/warnings.sh
+differ bin/omadeb-theme-bg-set
+differ bin/omadeb-menu
+
+# Distro: xdg-terminal-exec reads ubuntu-xdg-terminals.list first on Ubuntu.
+differ bin/omadeb-default-terminal
+differ bin/omadeb-install-terminal
+differ bin/omadeb-terminal-desktop-id
+only-omadeb install/config/terminal.sh
+differ install/upgrade-to-2/lib.sh
+differ install/upgrade-to-2/defaults
+
+# GNOME (phase C): Ubuntu's own extensions and suite-specific ones.
+differ install/config/gnome/extensions.sh
+
+# Boot and login (phase D): Omabuntu has GDM and Plymouth theming, Omadeb not yet.
+only-omakub bin/omadeb-gdm-*
+only-omakub bin/omadeb-plymouth-*
+differ bin/omadeb-refresh-gdm
+differ bin/omadeb-refresh-plymouth
+differ bin/omadeb
+differ default/gdm/*
+* default/plymouth/*
+differ install/login/*
+only-omakub default/elephant/omadeb_unlocks.lua
+differ install/config/walker-elephant.sh
+only-omakub themes/*/unlock.png
+only-omakub themes/*/preview-unlock.png
