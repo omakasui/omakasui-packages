@@ -1,5 +1,6 @@
 # Lint, test and build the packages a change touches, for every suite they
-# list in package.yml. Publishing to apt-omakasui is not wired yet.
+# list in package.yml. On main, packages whose changelog version has no tag
+# yet are built too, released on GitHub and sent to apt-omakasui (dev channel).
 name: CI
 
 on:
@@ -16,6 +17,7 @@ jobs:
     outputs:
       packages: ${{ steps.detect.outputs.packages }}
       builds: ${{ steps.detect.outputs.builds }}
+      pending: ${{ steps.detect.outputs.pending }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +38,13 @@ jobs:
             packages="$(git diff --name-only "$BASE_SHA" HEAD | cut -d/ -f1 | sort -u | grep -Fxf <(echo "$all_packages") || true)"
           fi
 
+          # Only main publishes: there an untagged version is built even when unchanged.
+          pending=""
+          if [[ $GITHUB_EVENT_NAME == push && $GITHUB_REF == refs/heads/main ]]; then
+            pending="$(tools/release pending)"
+            packages="$(printf '%s\n%s\n' "$packages" "$pending" | sed '/^$/d' | sort -u)"
+          fi
+
           declare -A image=([debian13]=debian:trixie [ubuntu2404]=ubuntu:24.04 [ubuntu2604]=ubuntu:26.04)
           declare -A suite=([debian13]=trixie [ubuntu2404]=noble [ubuntu2604]=resolute)
           builds="[]"
@@ -46,8 +55,11 @@ jobs:
             done
           done
 
-          echo "packages=$(jq -R . <<<"$packages" | jq -cs 'map(select(length > 0))')" >>"$GITHUB_OUTPUT"
-          echo "builds=$builds" >>"$GITHUB_OUTPUT"
+          {
+            echo "packages=$(jq -R . <<<"$packages" | jq -cs 'map(select(length > 0))')"
+            echo "builds=$builds"
+            echo "pending=$(jq -R . <<<"$pending" | jq -cs 'map(select(length > 0))')"
+          } >>"$GITHUB_OUTPUT"
 
   check:
     needs: changes
@@ -117,3 +129,49 @@ jobs:
         with:
           name: ${{ matrix.package }}-${{ matrix.suite }}
           path: out/*.deb
+
+  # A failed run is safe to re-run: existing releases are kept, and the event
+  # is sent again for the same packages.
+  publish:
+    needs: [changes, build]
+    if: needs.changes.outputs.pending != '[]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+
+      - name: Create GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PENDING: ${{ needs.changes.outputs.pending }}
+        run: |
+          for package in $(jq -r '.[]' <<<"$PENDING"); do
+            tag="$(tools/release tag "$package")"
+
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag already released"
+              continue
+            fi
+
+            mapfile -t assets < <(tools/release assets "$package" artifacts)
+            tools/release notes "$package" >notes.md
+            gh release create "$tag" "${assets[@]}" \
+              --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md --latest=false
+          done
+
+      - name: Send packages to apt-omakasui
+        env:
+          GH_TOKEN: ${{ secrets.APT_OMAKASUI_DISPATCH_TOKEN }}
+          PENDING: ${{ needs.changes.outputs.pending }}
+        run: |
+          mapfile -t packages < <(jq -r '.[]' <<<"$PENDING")
+          tools/release payload dev "${packages[@]}" |
+            gh api --method POST -H "Accept: application/vnd.github+json" \
+              /repos/omakasui/apt-omakasui/dispatches --input -

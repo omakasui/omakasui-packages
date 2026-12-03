@@ -32,7 +32,11 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
 
 ### 3. Versions
 
-- `debian/changelog` is the only source. When it changes, CI tags `<pkg>/vX.Y.Z`.
+- `debian/changelog` is the only source. On main, CI releases every package whose version has no `<pkg>/vX.Y.Z` tag yet:
+  - it builds the package for its suites, even when nothing else changed;
+  - it creates the tag and a GitHub release with the `.deb` files of each suite's product;
+  - it sends the package to apt-omakasui on the dev channel (`tools/release payload`), where it waits for promotion to stable.
+- To ship a change, add a changelog entry: changes under an already released version are built and tested, never published.
 - The built `Version` is `X.Y.Z+<suite>`, with no revision, because format 3.0 (native) rejects one. The suite suffix is added at build time and never committed.
 - An epoch stays only where one is already published (nvim, zellij).
 

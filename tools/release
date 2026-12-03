@@ -1,0 +1,175 @@
+#!/bin/bash
+# Release helpers for the CI publish job: a package is released when its
+# debian/changelog version has no <pkg>/vX.Y.Z tag yet.
+#
+#   tools/release pending                  packages whose version is not tagged
+#   tools/release tag <pkg>                the tag of the current version
+#   tools/release notes <pkg>              the changes of the current version
+#   tools/release assets <pkg> <dir>       the .deb files to publish, from <dir>/<pkg>-<suite>/
+#   tools/release payload <channel> <pkg>...
+#                                          the packages-updated event for apt-omakasui
+
+set -euo pipefail
+
+repo_dir="$(dirname -- "$(dirname -- "$(readlink -f -- "$0")")")"
+release_repo="omakasui/omakasui-packages"
+
+# Build distro of package.yml -> "<archive product> <suite> <binary prefix>".
+declare -A TARGET=(
+  [debian13]="omadeb trixie omadeb"
+  [ubuntu2404]="omabuntu noble omakub"
+  [ubuntu2604]="omabuntu resolute omakub"
+)
+
+usage() {
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2
+  exit 1
+}
+
+require_package() {
+  local package="$1"
+
+  if [[ ! -f $repo_dir/$package/package.yml ]]; then
+    echo "unknown package: $package" >&2
+    exit 1
+  fi
+}
+
+changelog_field() {
+  local package="$1" field="$2"
+
+  dpkg-parsechangelog -l "$repo_dir/$package/debian/changelog" -S "$field"
+}
+
+# The version without its epoch: tags and file names cannot carry one.
+upstream_version() {
+  local version
+
+  version="$(changelog_field "$1" Version)"
+  echo "${version#*:}"
+}
+
+tag_of() {
+  echo "$1/v$(upstream_version "$1")"
+}
+
+distros_of() {
+  yq '.distros[]' "$repo_dir/$1/package.yml"
+}
+
+# Binary packages of one product: the metapackage itself or <prefix>-*.
+binaries_of() {
+  local package="$1" prefix="$2"
+
+  awk -v prefix="$prefix" '
+    $1 == "Package:" && ($2 == prefix || index($2, prefix "-") == 1) { print $2 }
+  ' "$repo_dir/$package/debian/control"
+}
+
+cmd_pending() {
+  local file package
+
+  for file in "$repo_dir"/*/package.yml; do
+    package="$(basename "$(dirname "$file")")"
+
+    if ! git -C "$repo_dir" rev-parse -q --verify "refs/tags/$(tag_of "$package")" >/dev/null; then
+      echo "$package"
+    fi
+  done
+}
+
+cmd_notes() {
+  changelog_field "$1" Changes | sed -n '/^  \*/,$p' | sed 's/^  //'
+}
+
+cmd_assets() {
+  local package="$1" artifacts="$2" distro product suite prefix binary deb found=0
+
+  for distro in $(distros_of "$package"); do
+    read -r product suite prefix <<<"${TARGET[$distro]}"
+
+    for binary in $(binaries_of "$package" "$prefix"); do
+      deb="$(compgen -G "$artifacts/$package-$suite/${binary}_*+${suite}_*.deb" || true)"
+
+      if [[ -z $deb ]]; then
+        echo "missing build of $binary for $suite in $artifacts/$package-$suite" >&2
+        exit 1
+      fi
+
+      echo "$deb"
+      found=$((found + 1))
+    done
+  done
+
+  if ((found == 0)); then
+    echo "no assets for $package" >&2
+    exit 1
+  fi
+}
+
+package_entry() {
+  local package="$1" channel="$2" targets="[]" distro product suite prefix produces
+
+  for distro in $(distros_of "$package"); do
+    read -r product suite prefix <<<"${TARGET[$distro]}"
+    produces="$(binaries_of "$package" "$prefix" | jq -R . | jq -cs .)"
+    targets="$(jq -c --arg product "$product" --arg suite "$suite" --argjson produces "$produces" \
+      '. + [{product: $product, suite: $suite, produces: $produces}]' <<<"$targets")"
+  done
+
+  jq -cn \
+    --arg package "$(changelog_field "$package" Source)" \
+    --arg version "$(upstream_version "$package")" \
+    --arg channel "$channel" \
+    --arg repo "$release_repo" \
+    --arg tag "$(tag_of "$package")" \
+    --argjson targets "$targets" \
+    '{package: $package, version: $version, schema_version: 2, channel: $channel,
+      repo: $repo, tag: $tag, targets: $targets}'
+}
+
+cmd_payload() {
+  local channel="$1" package entries="[]"
+  shift
+
+  if [[ $channel != stable && $channel != dev ]]; then
+    echo "invalid channel: $channel" >&2
+    exit 1
+  fi
+
+  for package in "$@"; do
+    require_package "$package"
+    entries="$(jq -c --argjson entry "$(package_entry "$package" "$channel")" '. + [$entry]' <<<"$entries")"
+  done
+
+  jq -n --argjson packages "$entries" \
+    '{event_type: "packages-updated", client_payload: {schema_version: 2, packages: $packages}}'
+}
+
+command="${1:-}"
+shift || true
+
+case "$command" in
+  pending)
+    cmd_pending
+    ;;
+  tag)
+    require_package "${1:?package}"
+    tag_of "$1"
+    ;;
+  notes)
+    require_package "${1:?package}"
+    cmd_notes "$1"
+    ;;
+  assets)
+    require_package "${1:?package}"
+    cmd_assets "$1" "${2:?artifacts directory}"
+    ;;
+  payload)
+    (($# >= 2)) || usage
+    cmd_payload "$@"
+    ;;
+  *)
+    usage
+    ;;
+esac
