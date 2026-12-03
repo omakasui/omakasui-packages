@@ -1,3 +1,12 @@
+omakasui-configs (0.2.0) unstable; urgency=medium
+
+  * Alacritty, kitty and ghostty load the font chosen with font-set from
+    ~/.local/state/<product>/current/font/, between the defaults and the
+    theme.
+  * EDITOR keeps the value set by the session.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Thu, 03 Dec 2026 12:57:52 +0100
+
 omakasui-configs (0.1.0) unstable; urgency=medium
 
   * Default configuration as a package: thin includes, fallbacks through

@@ -25,14 +25,21 @@ Status of the package against the 2.0 plan (phase A), and what is left for the n
 - [ ] `user-dirs.defaults` with `DESKTOP=.`: GLib returns `$HOME/.`; check Nautilus and the desktop icons extension on Ubuntu.
 - [ ] Alacritty 0.14 or later on noble comes from apt-packages: `general.import` needs it.
 
-## For phase B (integration)
+## Phase B (integration)
 
-- Omabuntu installs `<product>-configs` and asks whether the user manages dotfiles already: `install`, `--only` or `--none`.
-- `refresh-*` and `reinstall-configs` become wrappers of `dotfiles reset`.
+Done in Omabuntu (branch `2.0`):
+
+- The installer installs `<product>-configs` and asks whether the user manages dotfiles already: all, `--only` or `--none` (`OMAKUB_DOTFILES` skips the question).
+- `refresh-config` and `reinstall-configs` reset the apps of this package through `dotfiles reset`; the product keeps only the configs this package does not cover.
 - `theme-set` writes `~/.local/state/<product>/current/` and links `~/.config/btop/themes/current.theme` and `~/.config/zellij/themes/current.kdl`.
-- The product's `default/bash/rc` shrinks to product additions only: the dispatcher's completions, `gum.env`, transcoding helpers.
+- `font-set` and `font-size-set` write `~/.local/state/<product>/current/font/`, imported by the starters and the ghostty default; `env-set` writes `~/.config/environment.d/90-<product>-env.conf`.
+- The product's `default/bash/rc` holds only product additions: the session fallback, `gum.env`, the dispatcher's completions, the transcoding helpers.
+
+Left:
+
 - `upgrade-to-2` converts 1.x homes: a file equal to a historic default becomes thin or goes back to the fallback; otherwise only the include line is added.
 - `omakub-zellij` is removed by the upgrade; its setup command is replaced by `dotfiles customize zellij` and a product toggle for zellij as the Alacritty shell.
+- The support table in README.md gains the kitty font row at the next `test/container.sh --write-readme`.
 
 ## Retiring the old repos
 
