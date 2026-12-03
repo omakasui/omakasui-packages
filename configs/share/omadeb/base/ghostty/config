@@ -1,4 +1,5 @@
-# Dynamic theme colors
+# Font chosen with omadeb-font-set, then the dynamic theme colors
+config-file = ?"~/.local/state/omadeb/current/font/ghostty.conf"
 config-file = ?"~/.local/state/omadeb/current/theme/ghostty.conf"
 
 # Font

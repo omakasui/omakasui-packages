@@ -1,4 +1,5 @@
-# Dynamic theme colors
+# Font chosen with omakub-font-set, then the dynamic theme colors
+config-file = ?"~/.local/state/omakub/current/font/ghostty.conf"
 config-file = ?"~/.local/state/omakub/current/theme/ghostty.conf"
 
 # Font

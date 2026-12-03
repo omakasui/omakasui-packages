@@ -118,6 +118,18 @@ kitty_include() {
   [[ $values == "13.0 14.0" ]]
 }
 
+# The font chosen with <product>-font-set sits between the defaults and the theme.
+kitty_font() {
+  new_home
+  install_starter .config/kitty/kitty.conf
+  mkdir -p "$HOME/.local/state/$product/current/font"
+  echo "font_family Test Mono" >"$HOME/.local/state/$product/current/font/kitty.conf"
+
+  local family
+  family="$(kitty +runpy 'from kitty.config import load_config; import os; o = load_config(os.path.expanduser("~/.config/kitty/kitty.conf")); print(o.font_family)')"
+  [[ $family == *"Test Mono"* ]]
+}
+
 alacritty_include() {
   new_home
   install_starter .config/alacritty/alacritty.toml
@@ -233,6 +245,7 @@ run_checks() {
 
   if needs kitty; then
     check kitty include "defaults apply, user lines after the include win" kitty_include
+    check kitty include "the font file from the state folder applies" kitty_font
   else
     report kitty include "skipped: not in the archive" "-"
   fi

@@ -1,7 +1,8 @@
-# Alacritty defaults from omakub-configs, then the current Omabuntu theme.
-# Settings below override both; remove an import to stop using it.
+# Alacritty defaults from omakub-configs, then the Omabuntu font and theme.
+# Settings below override them; remove an import to stop using it.
 [general]
 import = [
   "/usr/share/omakub-configs/base/alacritty/alacritty.toml",
+  "~/.local/state/omakub/current/font/alacritty.toml",
   "~/.local/state/omakub/current/theme/alacritty.toml",
 ]

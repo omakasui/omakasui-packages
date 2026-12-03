@@ -70,7 +70,7 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
 
 ### 6. Theme boundary
 
-`~/.local/state/<product>/current/theme/` is the only interface between themes and configs, and its file names are listed. The path is literal because static imports do not expand variables. With a different `XDG_STATE_HOME`, the product creates a symlink. The compatibility link `~/.config/<product>/current` stays for the whole 2.x series.
+`~/.local/state/<product>/current/theme/` is the only interface between themes and configs, and its file names are listed. `current/font/` is the same for the font chosen with `<product>-font-set`: one file per terminal. The path is literal because static imports do not expand variables. With a different `XDG_STATE_HOME`, the product creates a symlink. The compatibility link `~/.config/<product>/current` stays for the whole 2.x series.
 
 ### 7. Defaults
 
