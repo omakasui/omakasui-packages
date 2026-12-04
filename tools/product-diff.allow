@@ -18,6 +18,7 @@ only-omakub themes/*/backgrounds/omadeb.png
 # Ubuntu only: release upgrades between LTS releases.
 only-omakub bin/omadeb-update-release
 only-omakub bin/omadeb-update-release-pending
+only-omakub bin/omadeb-update-release-resume
 only-omakub install/release-upgrade/*
 only-omakub install/config/release-upgrades.sh
 differ bin/omadeb-update-perform
