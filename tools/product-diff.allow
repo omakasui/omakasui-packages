@@ -6,8 +6,10 @@
 # Each product has its own migration series, starting at different dates.
 * migrations/*
 
-# Branding: name, logo, license file, README and agent notes.
+# Branding: name, logo, license file, README, agent notes and the user skill,
+# which names the base distro.
 differ AGENTS.md
+differ default/omadeb-skill/SKILL.md
 differ README.md
 differ logo.svg
 differ logo.txt
