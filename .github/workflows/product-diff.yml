@@ -10,7 +10,7 @@ on:
     inputs:
       ref:
         description: Branch of omabuntu and omadeb to compare
-        default: due
+        default: rc
   pull_request:
     paths:
       - tools/product-diff*
@@ -25,8 +25,8 @@ permissions:
   contents: read
 
 env:
-  # The 2.0 work lives on "due" until it lands on dev.
-  PRODUCT_REF: ${{ inputs.ref || 'due' }}
+  # The 2.0 release candidates live on "rc" until they land on main.
+  PRODUCT_REF: ${{ inputs.ref || 'rc' }}
 
 jobs:
   compare:
