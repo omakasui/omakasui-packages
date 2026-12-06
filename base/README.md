@@ -7,7 +7,7 @@
 | Package | Depends | Recommends |
 | --- | --- | --- |
 | `omakub`, `omadeb` | `-base`, `-gnome \| -desktop` | `-configs`, `-docker`, `-gdm \| -login`, `-plymouth` |
-| `omakub-base`, `omadeb-base` | the tools the product commands call: git, curl, wget, gpg, jq, fzf, unzip, gum, imagemagick | the default apps, CLI tools and build dependencies of the old `<product>-base.packages` list, without the GNOME ones |
+| `omakub-base`, `omadeb-base` | the tools the product commands call: git, curl, wget, gpg, jq, fzf, unzip, gum | the default apps and CLI tools, without the GNOME ones; language build dependencies come with `<product>-install-dev-env` |
 
 Recommends install by default and can be removed one by one without removing the product. The GNOME packages live in `-gnome`.
 
