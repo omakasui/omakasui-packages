@@ -28,7 +28,7 @@ if ((${#suites[@]} == 0)); then
   suites=(noble resolute trixie)
 fi
 
-apps="bash git tmux kitty alacritty fastfetch starship btop imv xdg-user-dirs xdg-terminal-exec libglib2.0-bin desktop-file-utils"
+apps="bash git tmux kitty alacritty fastfetch starship btop imv neovim xdg-user-dirs xdg-terminal-exec libglib2.0-bin desktop-file-utils"
 
 run_suite() {
   local suite="$1"
