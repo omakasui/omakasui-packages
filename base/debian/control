@@ -104,7 +104,6 @@ Recommends: alacritty,
             ufw,
             wl-clipboard,
             xdg-terminal-exec,
-            xournalpp,
             zlib1g-dev,
             zoxide
 Description: Omabuntu core: tools and system settings
@@ -185,7 +184,6 @@ Recommends: alacritty,
             ufw,
             wl-clipboard,
             xdg-terminal-exec,
-            xournalpp,
             zlib1g-dev,
             zoxide
 Description: Omadeb core: tools and system settings

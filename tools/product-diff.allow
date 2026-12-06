@@ -43,7 +43,6 @@ only-omakub install/migrate/*
 # default wallpaper, help links.
 differ boot.sh
 differ default/apt-sources/docker.sources
-differ default/apt-sources/tailscale.sources
 differ bin/omadeb-refresh-apt
 differ bin/omadeb-version-codename
 differ install/helpers/mirror.sh
