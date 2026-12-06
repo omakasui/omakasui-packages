@@ -75,17 +75,6 @@ assert_output_lacks() {
   fi
 }
 
-# Status line of one app, without the padding columns. $bin is set by the test file.
-assert_status() {
-  local app="$1"
-  local expected="$2"
-  local line
-
-  # shellcheck disable=SC2154
-  line="$("$bin-dotfiles-status" "$app")"
-  [[ $line == *"$expected" ]] || fail "status of $app: '$line', expected '$expected'"
-}
-
 run_tests() {
   local label="$1"
   local test_name
@@ -99,7 +88,7 @@ run_tests() {
       set -e
       HOME="$(mktemp -d "$work_dir/home.XXXX")"
       export HOME
-      unset XDG_CONFIG_HOME XDG_STATE_HOME XDG_CONFIG_DIRS XDG_DATA_DIRS STARSHIP_CONFIG OPENCODE_CONFIG
+      unset XDG_CONFIG_HOME XDG_STATE_HOME XDG_CONFIG_DIRS XDG_DATA_DIRS
       "$test_name"
     )
     status=$?

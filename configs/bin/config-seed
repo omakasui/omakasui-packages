@@ -1,0 +1,98 @@
+#!/bin/bash
+
+# omakub:summary=Copy the Omabuntu default configs into home where a file is missing.
+# omakub:args=[--force] [--dry-run] [path...]
+# omakub:examples=omakub-config-seed | omakub-config-seed --force .config/alacritty
+
+# Each default is copied once and then belongs to the user: a file already in
+# home stays, unless it is the distribution's stock copy from /etc/skel.
+# --force replaces it too, keeping a backup next to it when it differs;
+# --dry-run lists what would be copied.
+# Paths are relative to home and may name a folder of defaults.
+
+set -euo pipefail
+
+DEFAULTS_DIR=/usr/share/omakub-configs/home
+
+force=false
+dry_run=false
+paths=()
+
+for argument in "$@"; do
+  case $argument in
+  --force) force=true ;;
+  --dry-run) dry_run=true ;;
+  -h | --help)
+    echo "Usage: omakub-config-seed [--force] [--dry-run] [path...]"
+    exit 0
+    ;;
+  -*)
+    echo "Unknown option: $argument" >&2
+    exit 2
+    ;;
+  *) paths+=("${argument#"$HOME"/}") ;;
+  esac
+done
+
+if ((${#paths[@]} == 0)); then
+  paths=(.)
+fi
+
+# A file in home the seed may write over.
+replaceable() {
+  local relative="$1"
+  local target="$HOME/$relative"
+
+  if [[ ! -e $target ]]; then
+    return 0
+  fi
+
+  if [[ $force == true ]]; then
+    return 0
+  fi
+
+  cmp -s "$target" "/etc/skel/$relative"
+}
+
+seed_file() {
+  local relative="$1"
+  local source="$DEFAULTS_DIR/$relative"
+  local target="$HOME/$relative"
+  local backup
+
+  if ! replaceable "$relative"; then
+    return 0
+  fi
+
+  if cmp -s "$source" "$target"; then
+    return 0
+  fi
+
+  if [[ $dry_run == true ]]; then
+    echo "Would copy ~/$relative"
+    return 0
+  fi
+
+  if [[ -e $target ]] && ! cmp -s "$target" "/etc/skel/$relative"; then
+    backup="$target.bak.$(date +%Y%m%d-%H%M%S)"
+    cp -a "$target" "$backup"
+    echo "Backed up ~/$relative to ${backup/#$HOME/\~}"
+  fi
+
+  install -D -m 0644 "$source" "$target"
+  echo "Copied ~/$relative"
+}
+
+for path in "${paths[@]}"; do
+  search="$DEFAULTS_DIR/${path%/}"
+  search=${search%/.}
+
+  if [[ ! -e $search ]]; then
+    echo "No default config at $path" >&2
+    exit 1
+  fi
+
+  while IFS= read -r -d '' file; do
+    seed_file "${file#"$DEFAULTS_DIR"/}"
+  done < <(find "$search" -type f -print0 | sort -z)
+done

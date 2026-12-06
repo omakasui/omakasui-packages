@@ -1,0 +1,6 @@
+# Sourced by rc, which sets _omakub_defaults_dir.
+# shellcheck disable=SC2154
+for _omakub_fns_file in "$_omakub_defaults_dir"/fns/*; do
+  source "$_omakub_fns_file"
+done
+unset _omakub_fns_file

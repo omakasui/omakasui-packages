@@ -1,2 +1,0 @@
-# Compose defaults from omakub-configs (emoji, typography); entries below override them.
-include "/usr/share/omakub-configs/base/xcompose/XCompose"

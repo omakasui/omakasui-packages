@@ -1,0 +1,21 @@
+# Omabuntu shell defaults, sourced by ~/.bashrc. They come with the package and
+# improve with its updates: override them in ~/.bashrc, after this file.
+
+_omakub_defaults_dir="${BASH_SOURCE[0]%/*}"
+
+source "$_omakub_defaults_dir/envs"
+source "$_omakub_defaults_dir/shell"
+source "$_omakub_defaults_dir/aliases"
+source "$_omakub_defaults_dir/functions"
+source "$_omakub_defaults_dir/prompt"
+source "$_omakub_defaults_dir/init"
+
+if [[ $- == *i* ]]; then
+  bind -f "$_omakub_defaults_dir/inputrc"
+fi
+
+unset _omakub_defaults_dir
+
+# Tells the Omabuntu shell additions that the defaults are loaded.
+# shellcheck disable=SC2034
+OMAKUB_BASH_DEFAULTS=1

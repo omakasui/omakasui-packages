@@ -13,14 +13,13 @@ Multi-Arch: foreign
 Depends: ${misc:Depends}
 Recommends: bash-completion, xdg-user-dirs
 Description: Default configuration for Omabuntu
- Defaults for the shell and the command-line and desktop apps of Omabuntu,
- kept in /usr/share/omakub-configs and updated with the package. Files in
- home are thin includes or are never written at all: the user's own files
- always win, and removing the package leaves the session working.
+ Defaults for the shell and the terminal and command-line apps of Omabuntu,
+ in /usr/share/omakub-configs/home. omakub-config-seed copies each one into
+ home where the file is missing; from then on the copy is the user's, and
+ removing the package leaves it working.
  .
- Provides the omakub dotfiles commands (install, customize, status, diff,
- reset) and an XDG layer with default applications, user directories and
- desktop entries.
+ Also an XDG layer with default applications, user directories, the default
+ terminal and desktop entries, which files in home override.
 
 Package: omadeb-configs
 Architecture: all
@@ -28,11 +27,10 @@ Multi-Arch: foreign
 Depends: ${misc:Depends}
 Recommends: bash-completion, xdg-user-dirs
 Description: Default configuration for Omadeb
- Defaults for the shell and the command-line and desktop apps of Omadeb,
- kept in /usr/share/omadeb-configs and updated with the package. Files in
- home are thin includes or are never written at all: the user's own files
- always win, and removing the package leaves the session working.
+ Defaults for the shell and the terminal and command-line apps of Omadeb,
+ in /usr/share/omadeb-configs/home. omadeb-config-seed copies each one into
+ home where the file is missing; from then on the copy is the user's, and
+ removing the package leaves it working.
  .
- Provides the omadeb dotfiles commands (install, customize, status, diff,
- reset) and an XDG layer with default applications, user directories and
- desktop entries.
+ Also an XDG layer with default applications, user directories, the default
+ terminal and desktop entries, which files in home override.

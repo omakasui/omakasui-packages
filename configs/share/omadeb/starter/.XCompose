@@ -1,2 +1,0 @@
-# Compose defaults from omadeb-configs (emoji, typography); entries below override them.
-include "/usr/share/omadeb-configs/base/xcompose/XCompose"

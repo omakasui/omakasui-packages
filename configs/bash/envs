@@ -1,0 +1,24 @@
+# Editor used by CLI; one set by the session (environment.d) wins
+export EDITOR="${EDITOR:-nvim}"
+export SUDO_EDITOR="$EDITOR"
+
+export BAT_THEME=ansi
+
+# Color man pages with bat (packaged as batcat on Debian and Ubuntu)
+_omakub_bat=$(command -v bat || command -v batcat)
+if [[ -n $_omakub_bat ]]; then
+  export MANROFFOPT="-c"
+  export MANPAGER="sh -c 'col -bx | $_omakub_bat -l man -p'"
+fi
+unset _omakub_bat
+
+# GPG TTY for pinentry
+if [[ -t 0 ]]; then
+  GPG_TTY="$(tty)"
+  export GPG_TTY
+fi
+
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$PATH:$HOME/.local/bin" ;;
+esac

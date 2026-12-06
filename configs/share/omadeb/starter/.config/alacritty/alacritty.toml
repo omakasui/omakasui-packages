@@ -1,8 +1,0 @@
-# Alacritty defaults from omadeb-configs, then the Omadeb font and theme.
-# Settings below override them; remove an import to stop using it.
-[general]
-import = [
-  "/usr/share/omadeb-configs/base/alacritty/alacritty.toml",
-  "~/.local/state/omadeb/current/font/alacritty.toml",
-  "~/.local/state/omadeb/current/theme/alacritty.toml",
-]

@@ -7,7 +7,7 @@ How Omakasui builds its own packages for Omabuntu (`omakub`) and Omadeb (`omadeb
 - **The products become apt-based.** Over the 2.x series the product turns into packages plus a per-user first run, as Omarchy 4.x did. The git checkout stays only for the dev channel.
 - **The core does not depend on a desktop.** Modules sit on three separate axes: boot (`-plymouth`), login (`-gdm`) and desktop (`-gnome`, the default). Each is optional and replaceable. The core never calls gsettings, dconf, gdm or plymouth directly, and it works with no module installed.
 - **Omakase, never a cage.**
-  - Users who change nothing keep receiving updated defaults.
+  - Users get the defaults once; from then on their files are theirs.
   - Users who customize always win.
   - Removing a package never breaks the product or the session.
 - **Thin products.** Anything both products share lives in a package here, so Omabuntu and Omadeb differ only where the distros do.
@@ -74,13 +74,9 @@ Commands live in `/usr/lib/<product>/bin/<product>-X`, the plugin folder that th
 
 ### 7. Defaults
 
-In order of preference:
-
-1. **Fallback without a copy.** Either `XDG_CONFIG_DIRS`, or a variable set by the environment generator only while the user has no file of their own.
-2. **A thin file in home** that includes the package default, so that what follows the include wins.
-3. **A copy, made once.**
-
-A support table per package, checked by tests against the real apps, decides which way each app goes.
+- **Dotfiles are copied once.** `<product>-config-seed` copies a default into home where the file is missing; the copy is then the user's, and updates never touch it. A default added later reaches existing installs through a product migration. The shell defaults are the exception, as in Omarchy: `~/.bashrc` sources them from the package, so updates improve them.
+- **System-wide defaults go through XDG.** Default applications, user directories, the default terminal and desktop entries live in the `XDG_CONFIG_DIRS` and `XDG_DATA_DIRS` layer, which files in home override.
+- No other includes of package files from home, no environment generators: a home must keep working with the package removed (`~/.bashrc` skips the missing shell defaults).
 
 ### 8. Modules and extension points
 

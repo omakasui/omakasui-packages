@@ -1,3 +1,0 @@
-# Git defaults from omadeb-configs; settings below override them.
-[include]
-	path = /usr/share/omadeb-configs/base/git/config
