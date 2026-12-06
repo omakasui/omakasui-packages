@@ -128,6 +128,6 @@ test/container.sh [noble|resolute|trixie] [--write-readme]
 Left in the products, because they name product paths or belong to a later package:
 
 - walker and elephant (the `-walker` package);
-- the chromium and brave flags and the Chromium profile, the Typora themes and the Obsidian flags;
+- the chromium and brave flags and the Chromium profile;
 - `environment.d/<product>.conf` (product PATH, phase B), `~/.config/<product>/` samples, the gtk bookmarks and the XCompose identity lines;
 - web app and TUI icons.
