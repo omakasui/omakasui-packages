@@ -13,7 +13,7 @@ differ default/omadeb-skill/SKILL.md
 differ README.md
 differ logo.svg
 differ logo.txt
-only-omadeb LICENSE
+differ LICENSE
 differ bin/omadeb-branding-name
 only-omakub themes/*/backgrounds/omadeb.png
 
@@ -35,11 +35,8 @@ differ install/packaging/all.sh
 only-omakub default/apt-sources/mozillateam.*
 only-omakub default/apt-sources/xtradeb.*
 only-omadeb default/apt-sources/mozilla.*
-differ bin/omadeb-install-browser-firefox
-
-# Ubuntu only: migration from the original Omakub.
-only-omakub migrate.sh
-only-omakub install/migrate/*
+differ bin/omadeb-install-browser
+differ bin/omadeb-remove-browser
 
 # Distro: repository URLs, codename, mirrors, preflight checks, base packages,
 # default wallpaper, help links.
@@ -54,16 +51,9 @@ differ install/post-install/warnings.sh
 differ bin/omadeb-theme-bg-set
 differ bin/omadeb-menu
 
-# Distro: xdg-terminal-exec reads ubuntu-xdg-terminals.list first on Ubuntu.
-differ bin/omadeb-default-terminal
-differ bin/omadeb-install-terminal
-differ bin/omadeb-terminal-desktop-id
-only-omadeb install/config/terminal.sh
+# Upgrade from 1.x: each product's own history of default configs.
 differ install/upgrade-to-2/lib.sh
 differ install/upgrade-to-2/defaults
-
-# GNOME (phase C): Ubuntu's own extensions and suite-specific ones.
-differ install/config/gnome/extensions.sh
 
 # Boot and login (phase D): Omabuntu has GDM and Plymouth theming, Omadeb not yet.
 only-omakub bin/omadeb-gdm-*
