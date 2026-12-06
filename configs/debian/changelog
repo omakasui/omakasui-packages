@@ -1,3 +1,10 @@
+omakasui-configs (0.2.1) unstable; urgency=medium
+
+  * Ghostty uses CaskaydiaMono Nerd Font, the installed Cascadia family.
+  * No Typora launcher; imv and Neovim launchers hide when the app is removed.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Fri, 04 Dec 2026 22:58:10 +0100
+
 omakasui-configs (0.2.0) unstable; urgency=medium
 
   * Alacritty, kitty and ghostty load the font chosen with font-set from

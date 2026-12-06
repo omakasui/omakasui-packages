@@ -1,3 +1,9 @@
+omakasui-base (0.1.1) unstable; urgency=medium
+
+  * omakub-base and omadeb-base no longer recommend Xournal++.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Sun, 06 Dec 2026 10:00:00 +0100
+
 omakasui-base (0.1.0) unstable; urgency=medium
 
   * omakub and omadeb metapackages: base and desktop module as dependencies,
