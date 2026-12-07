@@ -20,6 +20,7 @@ Bash is the exception, as in Omarchy: the defaults (environment, aliases, functi
 | `.config/alacritty/alacritty.toml`, `.config/kitty/kitty.conf`, `.config/ghostty/config` | import the font and the theme from `~/.local/state/<product>/current` |
 | `.config/tmux/tmux.conf`, `.config/git/config`, `.XCompose` | |
 | `.config/btop/btop.conf`, `.config/starship.toml`, `.config/lazygit/config.yml`, `.config/fastfetch/config.jsonc` | |
+| `.config/imv/config`, `.config/opencode/opencode.json` | |
 
 ## XDG layer
 
