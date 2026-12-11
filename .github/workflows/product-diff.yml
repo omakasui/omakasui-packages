@@ -1,6 +1,7 @@
 # Fails when Omabuntu and Omadeb drift apart beyond tools/product-diff.allow.
 # The products live in their own repos until phase H, so this runs daily and on
-# demand against a branch of both, besides changes to the check itself.
+# demand against the dev and rc branches of both, besides changes to the check
+# itself.
 name: Product diff
 
 on:
@@ -9,8 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Branch of omabuntu and omadeb to compare
-        default: due
+        description: Branch of omabuntu and omadeb to compare (empty for dev and rc)
+        default: ""
   pull_request:
     paths:
       - tools/product-diff*
@@ -24,26 +25,27 @@ on:
 permissions:
   contents: read
 
-env:
-  # The 2.0 preview lives on "due" until it lands on main.
-  PRODUCT_REF: ${{ inputs.ref || 'due' }}
-
 jobs:
   compare:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # A manual run with a branch compares only that branch.
+        ref: ${{ fromJSON(inputs.ref && format('["{0}"]', inputs.ref) || '["dev", "rc"]') }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/checkout@v7
         with:
           repository: omakasui/omabuntu
-          ref: ${{ env.PRODUCT_REF }}
+          ref: ${{ matrix.ref }}
           path: products/omabuntu
 
       - uses: actions/checkout@v7
         with:
           repository: omakasui/omadeb
-          ref: ${{ env.PRODUCT_REF }}
+          ref: ${{ matrix.ref }}
           path: products/omadeb
 
       - name: Compare the products

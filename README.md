@@ -28,7 +28,7 @@ CI runs the same steps for every changed package, on noble, resolute and trixie.
 
 ## Product drift
 
-Omabuntu and Omadeb live in their own repos. `tools/product-diff` compares two checkouts with the product names made equal and fails on any difference that [`tools/product-diff.allow`](tools/product-diff.allow) does not list with its reason. A workflow runs it daily on the `due` branch (the 2.0 preview) of both, and on demand on any branch.
+Omabuntu and Omadeb live in their own repos. `tools/product-diff` compares two checkouts with the product names made equal and fails on any difference that [`tools/product-diff.allow`](tools/product-diff.allow) does not list with its reason. A workflow runs it daily on the `dev` and `rc` branches of both, and on demand on any branch.
 
 ```bash
 tools/product-diff ../omabuntu ../omadeb
