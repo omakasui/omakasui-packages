@@ -2,6 +2,10 @@
 # omakub-config-seed against a staged package: copies what is missing, keeps
 # what the user has, replaces only stock /etc/skel copies, backs up on --force.
 
+# run_tests (lib.sh) gives each test_* its own HOME inside a subshell, and the
+# tests read that HOME on purpose: older ShellCheck flags every use.
+# shellcheck disable=SC2031
+
 set -euo pipefail
 
 # shellcheck source=lib.sh
@@ -67,6 +71,8 @@ test_seeded_shell_loads_the_defaults_cleanly() {
   sed -i "s|/usr/share/omakub-configs/|$root/usr/share/omakub-configs/|g" "$HOME/.bashrc"
 
   # bash -i without a terminal warns about job control; that is not an error.
+  # The seeded shell expands $OMAKUB_BASH_DEFAULTS, not this one.
+  # shellcheck disable=SC2016
   output=$(env -i HOME="$HOME" PATH=/usr/bin:/bin TERM=dumb bash -ic 'alias g; type -t iso2sd; echo "$OMAKUB_BASH_DEFAULTS"' 2>&1)
   errors=$(grep -v -e 'cannot set terminal process group' -e 'no job control in this shell' -e "^alias g='git'$" -e '^function$' -e '^1$' <<<"$output" || true)
 
