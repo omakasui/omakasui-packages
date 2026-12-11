@@ -58,6 +58,7 @@ differ install/upgrade-to-2/defaults
 # Boot and login (phase D): Omabuntu has GDM and Plymouth theming, Omadeb not yet.
 only-omakub bin/omadeb-gdm-*
 only-omakub bin/omadeb-plymouth-*
+only-omakub bin/omadeb-theme-set-splash
 differ bin/omadeb-refresh-gdm
 differ bin/omadeb-refresh-plymouth
 differ bin/omadeb
@@ -68,3 +69,7 @@ only-omakub default/elephant/omadeb_unlocks.lua
 differ install/config/walker-elephant.sh
 only-omakub themes/*/unlock.png
 only-omakub themes/*/preview-unlock.png
+
+# GNOME extensions: Ubuntu enables its own (dock, app indicators, tiling) and
+# ships User Themes; Debian's GNOME has neither, so Omadeb installs User Themes.
+differ install/config/gnome/extensions.sh
