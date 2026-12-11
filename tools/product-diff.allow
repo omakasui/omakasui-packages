@@ -17,6 +17,10 @@ differ LICENSE
 differ bin/omadeb-branding-name
 only-omakub themes/*/backgrounds/omadeb.png
 
+# Omabuntu only: the move from the original Omakub. Omadeb has no predecessor.
+only-omakub migrate.sh
+only-omakub install/migrate/*
+
 # Ubuntu only: release upgrades between LTS releases.
 only-omakub bin/omadeb-update-release
 only-omakub bin/omadeb-update-release-pending
