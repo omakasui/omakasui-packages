@@ -84,10 +84,14 @@ curl -fsSL -o /tmp/core.deb "https://core.omakasui.org/omakasui-core-archive-key
 apt-get install -y -qq /tmp/archive.deb /tmp/core.deb >/dev/null 2>&1
 apt-get update -qq >/dev/null
 
-# A 1.x system: Docker installed first, and omakub setup docker wrote the
-# same daemon.json.
+# A 1.x system: Docker installed first, and setup docker wrote the same
+# daemon.json (on Omadeb since 1.5.6 without dns where resolved is missing).
 apt-get install -y -qq --no-install-recommends docker.io >/dev/null 2>&1
-install -D -m 0644 /share/daemon.json /etc/docker/daemon.json
+if [[ $PRODUCT == omadeb ]]; then
+  install -D -m 0644 /share/daemon-default-dns.json /etc/docker/daemon.json
+else
+  install -D -m 0644 /share/daemon.json /etc/docker/daemon.json
+fi
 check "Docker's own package starts it at boot" starts_at_boot
 
 apt-get install -y -qq --no-install-recommends "/debs/$PRODUCT-docker_"*.deb >/dev/null 2>&1
@@ -98,11 +102,22 @@ check "dockerd accepts daemon.json" valid_daemon_json
 check "starts on demand, not at boot" starts_on_demand
 check "reinstalling Docker keeps it on demand" reinstall_keeps_on_demand
 
+dns_dropin="/etc/systemd/resolved.conf.d/20-$PRODUCT-docker-dns.conf"
+
+dropin_as_expected() {
+  if [[ $PRODUCT == omadeb ]]; then
+    test ! -e "$dns_dropin"
+  else
+    test -f "$dns_dropin"
+  fi
+}
+
 apt-get remove -y -qq "$PRODUCT-docker" >/dev/null 2>&1
-check "remove keeps daemon.json and its DNS listener" test -f /etc/docker/daemon.json -a -f "/etc/systemd/resolved.conf.d/20-$PRODUCT-docker-dns.conf"
+check "remove keeps daemon.json" test -f /etc/docker/daemon.json
+check "remove keeps the DNS listener where it ships" dropin_as_expected
 
 apt-get purge -y -qq "$PRODUCT-docker" >/dev/null 2>&1
-check "purge removes both" test ! -e /etc/docker/daemon.json -a ! -e "/etc/systemd/resolved.conf.d/20-$PRODUCT-docker-dns.conf"
+check "purge removes the conffiles" test ! -e /etc/docker/daemon.json -a ! -e "$dns_dropin"
 
 exit "$failures"
 EOF

@@ -36,8 +36,8 @@ Recommends: docker-buildx-plugin | docker-buildx,
             lazydocker,
             ufw-docker
 Description: Docker settings for Omadeb
- Capped container logs, container DNS through the host's resolver, and
- Docker started on demand by its socket instead of at boot.
+ Capped container logs and Docker started on demand by its socket instead
+ of at boot.
  .
  Nobody joins the docker group, which is root-equivalent: Docker runs
  through sudo or polkit. Sudoless Docker is an explicit choice, behind a

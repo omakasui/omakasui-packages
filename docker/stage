@@ -25,7 +25,16 @@ place() {
   install -D -m 0644 "$source_dir/$file" "$destination/$target"
 }
 
-# daemon.json sends container DNS to the resolved stub this drop-in opens:
-# both are conffiles, so removing the package keeps them together until purge.
-place daemon.json etc/docker/daemon.json
-place resolved-docker-dns.conf "etc/systemd/resolved.conf.d/20-$product-docker-dns.conf"
+# Omabuntu: daemon.json sends container DNS to the resolved stub this drop-in
+# opens; both are conffiles, so removing the package keeps them together until
+# purge. Debian runs without systemd-resolved by default: containers keep
+# Docker's own DNS, copied from the host's resolv.conf.
+case $product in
+  omakub)
+    place daemon.json etc/docker/daemon.json
+    place resolved-docker-dns.conf "etc/systemd/resolved.conf.d/20-$product-docker-dns.conf"
+    ;;
+  omadeb)
+    place daemon-default-dns.json etc/docker/daemon.json
+    ;;
+esac

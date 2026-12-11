@@ -1,3 +1,11 @@
+omakasui-docker (0.1.1) unstable; urgency=medium
+
+  * Omadeb: daemon.json leaves container DNS to Docker and the resolved
+    drop-in is gone; Debian runs without systemd-resolved by default, and
+    containers had no DNS.
+
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Tue, 08 Dec 2026 16:00:00 +0100
+
 omakasui-docker (0.1.0) unstable; urgency=medium
 
   * Docker settings as a package instead of omakub setup docker: daemon.json

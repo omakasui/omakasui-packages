@@ -4,10 +4,12 @@
 
 | File | Does |
 | --- | --- |
-| `/etc/docker/daemon.json` | Logs capped at 5 × 10 MB, container DNS through the host |
-| `/etc/systemd/resolved.conf.d/20-<product>-docker-dns.conf` | The resolved stub listener that DNS points at |
+| `/etc/docker/daemon.json` | Logs capped at 5 × 10 MB; on Omabuntu, container DNS through the host |
+| `/etc/systemd/resolved.conf.d/20-omakub-docker-dns.conf` | Omabuntu only: the resolved stub listener that DNS points at |
 
-Container DNS goes through the host's resolver so that VPNs and split DNS keep working: with only `127.0.0.53` in the host's `resolv.conf`, Docker would fall back to public resolvers. Both files are conffiles: `apt remove` keeps them together, `apt purge` removes both, so containers never point at a listener that is gone.
+On Omabuntu container DNS goes through the host's resolver so that VPNs and split DNS keep working: with only `127.0.0.53` in the host's `resolv.conf`, Docker would fall back to public resolvers. Both files are conffiles: `apt remove` keeps them together, `apt purge` removes both, so containers never point at a listener that is gone.
+
+Debian runs without systemd-resolved by default, so Omadeb leaves container DNS to Docker, which copies the host's `resolv.conf`. From 0.1.1 `omadeb-docker` no longer ships the resolved drop-in and removes it on upgrade.
 
 Depends on `docker-ce`, or `docker.io` when Docker's own archive is not set up.
 
