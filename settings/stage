@@ -2,7 +2,7 @@
 # Copies the system files of one product into a destination root: the single
 # map from this tree to installed paths, used by debian/rules and the tests.
 #
-#   ./stage omakub debian/omakub-base
+#   ./stage omakub debian/omakub-settings
 
 set -euo pipefail
 

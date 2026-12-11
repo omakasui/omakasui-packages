@@ -1,0 +1,87 @@
+Source: omakasui-settings
+Section: metapackages
+Priority: optional
+Maintainer: Luca Pattocchio <omakasui@lucapattocchio.dev>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/omakasui/omakasui-packages
+
+Package: omakub
+Architecture: all
+Multi-Arch: foreign
+Depends: omakub-settings (= ${binary:Version}),
+         omakub-gnome | omakub-desktop,
+         ${misc:Depends}
+Recommends: omakub-configs,
+            omakub-docker,
+            omakub-gdm | omakub-login,
+            omakub-plymouth
+Description: Omabuntu, an omakase Ubuntu setup for developers
+ Installs the Omabuntu system settings and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+
+Package: omadeb
+Architecture: all
+Multi-Arch: foreign
+Depends: omadeb-settings (= ${binary:Version}),
+         omadeb-gnome | omadeb-desktop,
+         ${misc:Depends}
+Recommends: omadeb-configs,
+            omadeb-docker,
+            omadeb-gdm | omadeb-login,
+            omadeb-plymouth
+Description: Omadeb, an omakase Debian setup for developers
+ Installs the Omadeb system settings and its desktop module. The boot and login
+ modules, Docker and the default configuration are recommended: each can be
+ removed or replaced without breaking the rest.
+
+Package: omakub-settings
+Section: misc
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Breaks: omakub-base (<< 0.2.0)
+Replaces: omakub-base (<< 0.2.0)
+Description: Omabuntu system settings
+ System settings shipped as drop-ins: faster shutdown, a higher open-file
+ limit, more inotify watches, TCP MTU probing, function keys first on Apple keyboards, Firefox policies and a pin that keeps snapd away.
+ .
+ Apps and tools are installed by Omabuntu itself; GNOME settings live in
+ omakub-gnome.
+
+Package: omakub-base
+Section: oldlibs
+Architecture: all
+Multi-Arch: foreign
+Depends: omakub-settings (= ${binary:Version}),
+         ${misc:Depends}
+Description: transitional package for omakub-settings
+ omakub-base became omakub-settings, which holds only the system settings.
+ This package can be removed.
+
+Package: omadeb-settings
+Section: misc
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Breaks: omadeb-base (<< 0.2.0)
+Replaces: omadeb-base (<< 0.2.0)
+Description: Omadeb system settings
+ System settings shipped as drop-ins: faster shutdown, a higher open-file
+ limit, more inotify watches, TCP MTU probing, function keys first on Apple keyboards and Firefox
+ policies.
+ .
+ Apps and tools are installed by Omadeb itself; GNOME settings live in
+ omadeb-gnome.
+
+Package: omadeb-base
+Section: oldlibs
+Architecture: all
+Multi-Arch: foreign
+Depends: omadeb-settings (= ${binary:Version}),
+         ${misc:Depends}
+Description: transitional package for omadeb-settings
+ omadeb-base became omadeb-settings, which holds only the system settings.
+ This package can be removed.

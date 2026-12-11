@@ -1,13 +1,16 @@
-# base
+# settings
 
-`omakub-base` and `omadeb-base`: the core of Omabuntu and Omadeb, independent of the desktop. Also builds the `omakub` and `omadeb` metapackages.
+`omakub-settings` and `omadeb-settings`: the system settings of Omabuntu and Omadeb as drop-ins, independent of the desktop. Also builds the `omakub` and `omadeb` metapackages and the transitional `omakub-base` and `omadeb-base`.
 
 ## Packages
 
 | Package | Depends | Recommends |
 | --- | --- | --- |
-| `omakub`, `omadeb` | `-base`, `-gnome \| -desktop` | `-configs`, `-docker`, `-gdm \| -login`, `-plymouth` |
-| `omakub-base`, `omadeb-base` | the tools the product commands call: git, curl, wget, gpg, jq, fzf, unzip, gum | the default apps and CLI tools, without the GNOME ones; language build dependencies come with `<product>-install-dev-env` |
+| `omakub`, `omadeb` | `-settings`, `-gnome \| -desktop` | `-configs`, `-docker`, `-gdm \| -login`, `-plymouth` |
+| `omakub-settings`, `omadeb-settings` | nothing beyond dpkg | nothing |
+| `omakub-base`, `omadeb-base` | `-settings`: transitional, can be removed | nothing |
+
+Apps and tools are not dependencies: the product installs them from its own list (`install/<product>-base.packages`), as Omarchy does, so an app removed by the user stays removed.
 
 Recommends install by default and can be removed one by one without removing the product. The GNOME packages live in `-gnome`.
 

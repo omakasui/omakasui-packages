@@ -1,5 +1,7 @@
 debian/omakub
 debian/omadeb
+debian/omakub-settings
+debian/omadeb-settings
 debian/omakub-base
 debian/omadeb-base
 debian/.debhelper

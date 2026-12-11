@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the packages for each suite and installs the product's base in a
+# Builds the packages for each suite and installs the product's settings in a
 # clean container with the Omakasui archives: the drop-ins land, a 1.x system
 # with the same Firefox policies gets no conffile prompt, removal and purge
 # leave nothing behind.
@@ -57,24 +57,24 @@ apt-get update -qq >/dev/null
 # An identical unowned copy, as a hand-made setup leaves, must not prompt.
 install -D -m 0644 /share/common/firefox/policies.json /etc/firefox/policies/policies.json
 
-apt-get install -y -qq --no-install-recommends "/debs/$PRODUCT-base_"*.deb >/dev/null 2>&1
+apt-get install -y -qq --no-install-recommends "/debs/$PRODUCT-settings_"*.deb >/dev/null 2>&1
 
 installed() {
   dpkg -s "$1" >/dev/null 2>&1
 }
 
-check "installs with its Depends" installed "$PRODUCT-base"
+check "installs with its Depends" installed "$PRODUCT-settings"
 check "sysctl drop-ins in /usr/lib" test -f "/usr/lib/sysctl.d/90-$PRODUCT-file-watchers.conf"
 check "systemd manager drop-ins in /usr/lib" test -f "/usr/lib/systemd/system.conf.d/99-$PRODUCT-nofile.conf"
 check "same Firefox policies take no prompt" bash -c '! ls /etc/firefox/policies/*.dpkg-* 2>/dev/null'
-check "Firefox policies are a conffile" grep -q /etc/firefox/policies/policies.json "/var/lib/dpkg/info/$PRODUCT-base.conffiles"
+check "Firefox policies are a conffile" grep -q /etc/firefox/policies/policies.json "/var/lib/dpkg/info/$PRODUCT-settings.conffiles"
 
 if [[ $PRODUCT == omakub ]]; then
   policy="$(apt-cache policy snapd)"
   check "snapd has no candidate" grep -q 'Candidate: (none)' <<<"$policy"
 fi
 
-apt-get purge -y -qq "$PRODUCT-base" >/dev/null 2>&1
+apt-get purge -y -qq "$PRODUCT-settings" >/dev/null 2>&1
 leftovers="$(find /usr/lib /etc -name "*$PRODUCT*" 2>/dev/null | grep -v -e omakasui -e /var/lib/dpkg || true)"
 check "purge leaves nothing" test -z "$leftovers"
 

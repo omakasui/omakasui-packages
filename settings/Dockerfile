@@ -1,6 +1,7 @@
-# Builds omakub-base, omadeb-base and the omakub and omadeb metapackages for one suite from this directory:
+# Builds omakub-settings, omadeb-settings, the transitional -base packages and
+# the omakub and omadeb metapackages for one suite from this directory:
 #   docker build --build-arg BASE_IMAGE=ubuntu:24.04 --build-arg SUITE=noble \
-#     --output type=local,dest=out base
+#     --output type=local,dest=out settings
 
 ARG BASE_IMAGE=debian:trixie
 FROM ${BASE_IMAGE} AS build
@@ -10,7 +11,7 @@ RUN apt-get update -qq \
   && rm -rf /var/lib/apt/lists/*
 
 ARG SUITE=trixie
-WORKDIR /build/base
+WORKDIR /build/settings
 COPY . .
 
 # Native packages take the suite as a version suffix: X.Y.Z+<suite>.

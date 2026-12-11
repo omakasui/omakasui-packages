@@ -5,7 +5,7 @@ Omakasui's own packages, designed for the ecosystem.
 | Folder | Packages | What it is |
 | --- | --- | --- |
 | [`configs/`](configs/) | `omakub-configs`, `omadeb-configs` | Default configuration copied into home once, the shell defaults and the XDG layer |
-| [`base/`](base/) | `omakub`, `omadeb`, `omakub-base`, `omadeb-base` | Metapackages, the core tools and system settings as drop-ins |
+| [`settings/`](settings/) | `omakub`, `omadeb`, `omakub-settings`, `omadeb-settings`, transitional `-base` | Metapackages and the system settings as drop-ins |
 | [`docker/`](docker/) | `omakub-docker`, `omadeb-docker` | Docker daemon settings |
 | [`gnome/`](gnome/) | `omakub-gnome`, `omadeb-gnome` | Desktop module (provisional: dependencies only) |
 | [`gdm/`](gdm/) | `omakub-gdm`, `omadeb-gdm` | Login module (provisional: dependencies only) |

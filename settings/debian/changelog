@@ -1,10 +1,12 @@
-omakasui-base (0.2.0) unstable; urgency=medium
+omakasui-settings (0.2.0) unstable; urgency=medium
 
-  * No language build dependencies: <product>-install-dev-env installs the
-    ones of the chosen language.
-  * No tlp or firefox-esr; imagemagick is recommended.
+  * omakasui-base becomes omakasui-settings: <product>-settings holds only the
+    system drop-ins. Apps and tools leave its Depends and Recommends: the
+    product installs them from its own list, so removing an app stays removed.
+  * <product>-base is a transitional package that pulls in <product>-settings.
+  * The open-file limit is 65536, up to 524288: systemd ignored the old key.
 
- -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Sun, 06 Dec 2026 18:56:34 +0100
+ -- Luca Pattocchio <omakasui@lucapattocchio.dev>  Tue, 08 Dec 2026 16:00:00 +0100
 
 omakasui-base (0.1.1) unstable; urgency=medium
 
