@@ -715,10 +715,10 @@ SHA1: d3978d46baa3d074534083bbc48a397ee42d9b6a
 SHA256: e38722d1739a4b9f32ae1baa4b52d2e4119cdcbaf480d7530da9c5309984c9df
 
 Package: fzf
-Version: 0.76.0-1+resolute
+Version: 0.77.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5264
+Installed-Size: 5456
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -728,11 +728,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.76.0/fzf_0.76.0-1+resolute_arm64.deb
-Size: 1777750
-MD5sum: d72397b815829ad24927b24af083be64
-SHA1: e91d236397ea73a1d06d26f6f00437085b6a3d3d
-SHA256: 14e2219a484e17aef8db908a94903f170f06e08809d1878bd7b0da226e8e14d7
+Filename: pool/fzf-0.77.0/fzf_0.77.0-1+resolute_arm64.deb
+Size: 1805448
+MD5sum: 1272fe72c40e5c3ca1018c470618c856
+SHA1: 82d92f6815acb256a8aceb094bcdbcf98719f0dc
+SHA256: 6437a5393cf4a5b1f452418cce15507381c969c033bf41fa85bfb99a8bac1729
 
 Package: gh
 Version: 2.108.0-1+resolute

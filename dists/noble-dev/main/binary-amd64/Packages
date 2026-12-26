@@ -694,10 +694,10 @@ SHA1: a0adbc2bdfc468f14cb09b5244e08ee6b6aa0c11
 SHA256: 7dfd5223d44398dbbbd0f9c7f959015c5631db074570e5838cf3e351abee3677
 
 Package: fzf
-Version: 0.76.0-1+noble
+Version: 0.77.0-1+noble
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5572
+Installed-Size: 5672
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -707,11 +707,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.76.0/fzf_0.76.0-1+noble_amd64.deb
-Size: 1985692
-MD5sum: 1540cee324bc9398fe38599eeaabaccf
-SHA1: b765ae3f8a0645f77cae4dc3d87b90edaa1136f8
-SHA256: 6b5915b8b521528c274a45e0e71eed9c2405bd807ff594dfe2a8e7a3f3941aed
+Filename: pool/fzf-0.77.0/fzf_0.77.0-1+noble_amd64.deb
+Size: 2017314
+MD5sum: 62559bba9484f83ad4d7bb03b29a37d0
+SHA1: efec1ee8ea521d33fc002d7a44f721f68516b646
+SHA256: 9137780f0a69b3ee508b703bac2f07e2720a0ca5e01b124fc5ae1771b88d7df1
 
 Package: gh
 Version: 2.108.0-1+noble

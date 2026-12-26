@@ -715,10 +715,10 @@ SHA1: 2c9c6435c1a9e193477aa163456b676428d88427
 SHA256: 508cbcae05fd2215d7d4362ed8a28e2fde24ab1e70a76faa2de599015ef3791b
 
 Package: fzf
-Version: 0.76.0-1+trixie
+Version: 0.77.0-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5264
+Installed-Size: 5456
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -728,11 +728,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.76.0/fzf_0.76.0-1+trixie_arm64.deb
-Size: 1777738
-MD5sum: 80963a0ff9fc4c6d3d4085c1283f992d
-SHA1: a9448746b9692f9a52aa348c6ddbaa81a7829e9f
-SHA256: c08dcee19d1087c877f84d8bc631ca2ed7fdb2f6df36cbfd12f538df9c9a84b0
+Filename: pool/fzf-0.77.0/fzf_0.77.0-1+trixie_arm64.deb
+Size: 1805450
+MD5sum: 37b393111d7f34af9911821c5dece1e9
+SHA1: f0e225f0fb065757cd9d5add892591de9bbdb6e2
+SHA256: 2d5e168013e0faa4357c74bfb19e91c19d992e7ea5cad99ce547e40577c63716
 
 Package: gh
 Version: 2.108.0-1+trixie
