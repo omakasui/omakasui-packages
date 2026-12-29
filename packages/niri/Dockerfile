@@ -74,9 +74,8 @@ RUN export NIRI_BUILD_VERSION_STRING="${VERSION}-${REVISION}+${SUITE}" && \
       --no-default-features \
       --features dbus,systemd,xdp-gnome-screencast
 
-# Stage binary.
-RUN install -Dm755 target/release/niri /output/staged/usr/bin/niri && \
-    strip --strip-debug /output/staged/usr/bin/niri
+# Stage binary. Not stripped: upstream needs file and line numbers in the panic backtraces.
+RUN install -Dm755 target/release/niri /output/staged/usr/bin/niri
 
 # Stage niri-session wrapper script.
 RUN install -Dm755 resources/niri-session \
