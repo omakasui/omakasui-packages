@@ -36,12 +36,12 @@ cascadia-mono-nf:
   version: "3.5.1"
   depends_on: []
 chezmoi:
-  version: "2.75.0"
+  version: "2.75.1"
   stable_release: true
   depends_on: []
   sha256:
-    amd64: 979e9bd52b9016a8458010777d74558331db9dfce203e42e130640f3290f9db0
-    arm64: 37796024c718429bba47f83cec7fb6026bea4ca5c07bddc002079898a6a3a281
+    amd64: bf59b9cad8ceb143d675a8896169742906d0a4fd097fc6d20a89c52044035c64
+    arm64: d89ae34ef47f1f12bbc1bee8abf4b4409d380df6c75ea3e627a95554366e7300
 cliamp:
   version: "3.1.0"
   stable_release: true
