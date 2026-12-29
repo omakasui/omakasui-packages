@@ -5,21 +5,21 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie
 Components: main
-Date: Tue, 29 Dec 2026 20:11:58 +0000
+Date: Tue, 29 Dec 2026 22:58:53 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: trixie
 SHA256:
- 86e062cb562a23ab226ab538208c155e1f66f1a2001e4071fb63fb13648b7a5c            52440 main/binary-amd64/Packages
- 605b9c60e1d619f8edac67b51d5c6bbb8d63314eb7bed484193d658b3285df11            15644 main/binary-amd64/Packages.gz
- 4823d8f23632ff31a03b8156f65b9b10045e677d6caddcac774697ddbe0cc822            14204 main/binary-amd64/Packages.xz
- bb4ec07cef3207ed7fd114a379c8660ea55569f6922e27c4223c9649aa524016            51743 main/binary-arm64/Packages
- ae7fc1d57bfc3ffa99fc0122526b3120e9d82febefb884639a6bcec7128caa6a            15394 main/binary-arm64/Packages.gz
- 30b6dc670294735387515b94e9e0c8aad9eb038d3879a5a8b8729e44f5a04ab6            14012 main/binary-arm64/Packages.xz
+ 2ce792eb3509e8fc6fa25946f2beca0d91f73348b97f5bf3dec1372d9caffc56            52440 main/binary-amd64/Packages
+ 7625fb8c818b0fe9cd737bb9c0bd37577b6c4251a894103ff1c405b1ecf8c1c4            15640 main/binary-amd64/Packages.gz
+ 714462ad9a0a7fc9fc7e8765ee30b6119e211e2c6b0f4abcbc36771b8cbfe31c            14208 main/binary-amd64/Packages.xz
+ ac4433c73fa7c6e15c8c1b1787a29f3ad8a3cd31d32604f212f3528bd73ecbd9            51743 main/binary-arm64/Packages
+ 9c36d782002fd958f968dc776f20a4e83614fc250e410d94194e95c7fd7e66bb            15396 main/binary-arm64/Packages.gz
+ 193139eb6280fe1d3e8b0ccf909e88d971059e4bb7de028e4199596b519b531a            14012 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazQUDgAKCRCKA1G0maDn
-pAr6APwO9SgdI2iOf1D4MzUO5hdhAkToQh7LaR3aYcjHMvU8xAEAtLJOW5OWCpUD
-MycbJRCWPT95/XO+stuAsrdNRRsmLgQ=
-=SiBg
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazQ7LQAKCRCKA1G0maDn
+pADlAP9enYcqHaRjd3vCBdWsFQjBP7BI1wozkWncdwoBCZ2l9gEAz4AjP6zP+/wE
+tp5EW7Nh6AxoikOthSDkNXq3E1bA/wI=
+=JVgh
 -----END PGP SIGNATURE-----

@@ -87,23 +87,23 @@ SHA1: 8102f020b48863f13d9af8951e7d5e8424a00d08
 SHA256: d7fc089f23ca792c4aa4b7c3e46219d8caa21e7ec4cfd15153ae4d2d84f29dc2
 
 Package: chezmoi
-Version: 2.75.0-1+noble
+Version: 2.75.1-1+noble
 Architecture: arm64
 Section: vcs
 Priority: optional
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 39440
+Installed-Size: 39696
 Homepage: https://chezmoi.io/
 Description: Manage your dotfiles across multiple diverse machines, securely.
 Depends: libc6 (>= 2.34)
 Conflicts: chezmoi
 Replaces: chezmoi
 Provides: chezmoi
-Filename: pool/chezmoi-2.75.0/chezmoi_2.75.0-1+noble_arm64.deb
-Size: 11960320
-MD5sum: 05067b7e26ae655177b518a0973a9160
-SHA1: e349e57681a4549f3a83a519fcf125bdac301a18
-SHA256: 0ad141282d9c996c74e6506990ef4968f9a91bf097fd3be52e78bb94cc6160ec
+Filename: pool/chezmoi-2.75.1/chezmoi_2.75.1-1+noble_arm64.deb
+Size: 11970390
+MD5sum: 36fb5cd276a5b3f2330baef83b2ea5da
+SHA1: 1c9da98b601d5b36fdf84d17cd0409cd71cda080
+SHA256: 672b317528f4d444e6b2f3c089b45af68357ab52315032b618507e929666dcdc
 
 Package: cliamp
 Version: 3.1.0-1+noble

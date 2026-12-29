@@ -70,23 +70,23 @@ SHA1: cea8fe77c605f6d98c69eee248ca7e2dbd0fcf82
 SHA256: 414c47b32203b72c17009719e930a7722b18ded6863bee78c6ef2aca110e005b
 
 Package: chezmoi
-Version: 2.75.0-1+trixie
+Version: 2.75.1-1+trixie
 Architecture: arm64
 Section: vcs
 Priority: optional
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 39440
+Installed-Size: 39696
 Homepage: https://chezmoi.io/
 Description: Manage your dotfiles across multiple diverse machines, securely.
 Depends: libc6 (>= 2.34)
 Conflicts: chezmoi
 Replaces: chezmoi
 Provides: chezmoi
-Filename: pool/chezmoi-2.75.0/chezmoi_2.75.0-1+trixie_arm64.deb
-Size: 11960464
-MD5sum: 2999185fe858bb77b7f6d10495dac56f
-SHA1: 29ba29101f660c7ccf66d9377572d5bf77cb26b9
-SHA256: d44c2a4e2dc5e1ca3506a663b3846dcab4e44973a8c8aa2f54c549f6be038a5b
+Filename: pool/chezmoi-2.75.1/chezmoi_2.75.1-1+trixie_arm64.deb
+Size: 11970506
+MD5sum: 19ccd1e93a7c84b8eaab90cc44aa947a
+SHA1: 87b03df80887a36a646fa3869420459ea4790d7e
+SHA256: 9c798f67a9495cdb79fe3bd8dbd5eda35f88236f68e77ccc35936c45b40e3c1a
 
 Package: cliamp
 Version: 3.1.0-1+trixie
