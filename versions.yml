@@ -141,7 +141,7 @@ nautilus-open-any-terminal:
   sha256:
     all: 939d85f0a176627a1781e7faec8d9c85408145e90f98f16558bce86481960c26
 niri:
-  version: "26.04"
+  version: "26.12"
   depends_on: []
 nvim:
   version: "0.13.0"

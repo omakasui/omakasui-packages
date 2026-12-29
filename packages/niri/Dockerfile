@@ -7,6 +7,9 @@
 #   /usr/lib/systemd/user/niri-shutdown.target
 #   /usr/share/wayland-sessions/niri.desktop
 #   /usr/share/xdg-desktop-portal/niri-portals.conf
+#   /usr/share/applications/rs.bxt.niri.desktop
+#   /usr/share/icons/hicolor/256x256/apps/niri.png
+#   /usr/share/icons/hicolor/scalable/apps/niri.svg
 #   shell completions
 #   default-config.kdl + README.md under /usr/share/doc/niri/
 
@@ -45,7 +48,7 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     libdisplay-info-dev \
   && rm -rf /var/lib/apt/lists/*
 
-# Install Rust via rustup (stable, MSRV >= 1.85).
+# Install Rust via rustup (stable, MSRV >= 1.88).
 ENV RUSTUP_HOME=/opt/rustup
 ENV CARGO_HOME=/opt/cargo
 ENV PATH="${CARGO_HOME}/bin:${PATH}"
@@ -92,6 +95,14 @@ RUN install -Dm644 resources/niri.desktop \
 # Stage xdg-desktop-portal config.
 RUN install -Dm644 resources/niri-portals.conf \
       /output/staged/usr/share/xdg-desktop-portal/niri-portals.conf
+
+# Stage application desktop entry and icons.
+RUN install -Dm644 resources/rs.bxt.niri.desktop \
+      /output/staged/usr/share/applications/rs.bxt.niri.desktop && \
+    install -Dm644 resources/niri.png \
+      /output/staged/usr/share/icons/hicolor/256x256/apps/niri.png && \
+    install -Dm644 resources/niri.svg \
+      /output/staged/usr/share/icons/hicolor/scalable/apps/niri.svg
 
 # default-config.kdl is embedded in the binary; ship a readable copy.
 RUN install -Dm644 resources/default-config.kdl \
