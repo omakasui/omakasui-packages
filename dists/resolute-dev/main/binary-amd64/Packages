@@ -976,13 +976,13 @@ SHA1: 8ff72e561238642e867ebb0719df638480ee67d0
 SHA256: 2da053cedadaa6e479ef25e412e301e6ada5270fd0dd4d0f23b9294b6cdb2e30
 
 Package: niri
-Version: 26.04-1+resolute
+Version: 26.12-1+resolute
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 35644
+Installed-Size: 142212
 Depends: libc6 (>= 2.43), libcairo2 (>= 1.4.10), libdisplay-info3 (>= 0.3.0), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.30.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
-Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
- gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome, xdg-desktop-portal-gtk,
+ gnome-keyring, gnome-control-center, libegl-mesa0, libgl1-mesa-dri
 Suggests: fuzzel, mako-notifier, alacritty
 Section: x11
 Priority: optional
@@ -993,11 +993,11 @@ Description: Scrollable-tiling Wayland compositor.
  .
  Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
  GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
-Filename: pool/niri-26.04/niri_26.04-1+resolute_amd64.deb
-Size: 7639742
-MD5sum: 32165883ce35b7f6f1b4f96e6cb8ef2c
-SHA1: d691b6f0ff97d4ad88db571c36c0b473fe22a5b1
-SHA256: f21bf103e32434b1331309d3f6fa74e1f3de79cf8978df029c2cfd9d06673934
+Filename: pool/niri-26.12/niri_26.12-1+resolute_amd64.deb
+Size: 23738908
+MD5sum: d57923cc13290d265e2a1f8fc7a0ca25
+SHA1: dd877a83e46677bb0e494733389ba7c07125df96
+SHA256: 8109e8dbdb27452fe48bb56ccff015507c9b9d18ff86e5d746c6e49b18d52936
 
 Package: nvim
 Version: 0.13.0-1+resolute

@@ -5,7 +5,7 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute
 Components: main
-Date: Tue, 29 Dec 2026 14:22:26 +0000
+Date: Tue, 29 Dec 2026 20:12:00 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: resolute
@@ -18,8 +18,8 @@ SHA256:
  2e337bff7865d18cbb5e2ac0f56e88809f6a02f2629effe7979e3a64ddf69ec6            13316 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazPCIgAKCRCKA1G0maDn
-pPaEAP4lgPNdwC6zGJNmo2LCQx+zD09mNBZvHDHFnqvrl1cDfwD/ebeSkh4PYvDj
-p0WBaCWopsiSQqjj0pemEIkxOFGP+QI=
-=/M60
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazQUEAAKCRCKA1G0maDn
+pA4CAQCe/pWQwcA8NV3n8oTPgYSYa4FI2qOpVRRQ8wtoCJ/psgD+Ixq8ZLIf9G51
+5mXGGfWuUBBxfUahRgfI2eb7gn/fIQo=
+=CMZP
 -----END PGP SIGNATURE-----
