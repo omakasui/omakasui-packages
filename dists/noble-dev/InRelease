@@ -5,21 +5,21 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble-dev
 Components: main
-Date: Sat, 26 Dec 2026 21:18:14 +0000
+Date: Tue, 29 Dec 2026 14:22:26 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: noble-dev
 SHA256:
- e2773bc8f6379bb55aa51dd07d78c6f7adc6444338cee1b5f25375fdbc758d0f            47695 main/binary-amd64/Packages
- 8b50c3dd45f32cf93dee82bce8bf79906fb9eaea3a5d58c55167c3f0a71a6176            14535 main/binary-amd64/Packages.gz
- b1eb34e578e030c2b8b9ed280250c7332988f49640a0a966d76b4d9333a3f1c6            13300 main/binary-amd64/Packages.xz
- 9e9d4348d87841a3f9a0b40515abfdf297c77e9cd2ce8b370486d2c0f25db869            47000 main/binary-arm64/Packages
- d8294260ecd62ec0bd674c761068292b1277629e3663a7478b8c3d932b4e645c            14330 main/binary-arm64/Packages.gz
- a383409feebed863fec7afeec45e2836c83b683fbc653e84b01a78e852ed947d            13064 main/binary-arm64/Packages.xz
+ a31fb46a399a79479c9630fd402d32622364f5dc0a501ed6392caebc2bef0053            47695 main/binary-amd64/Packages
+ 963b23ed0b267df5f54d47ba558a8fb558e650fb7239d40727bb7ea7b93a1a2b            14532 main/binary-amd64/Packages.gz
+ 0d453a7203bf777c7a01003b079a3b1791202656db4dc20dbb172f8d84eef6d8            13296 main/binary-amd64/Packages.xz
+ 2c8f29995777b2997ca73af830062644d591a5ee32f9756c6e2b6660c97d452a            47000 main/binary-arm64/Packages
+ 2b000166e579241f2eb6cd63d16a0a0231911a09701c143a6ec8f58a03fcf5a6            14333 main/binary-arm64/Packages.gz
+ 50069406be97e916d085cc7465d3f3b550fb60560761fa9227b61842f492e70f            13052 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazAvFgAKCRCKA1G0maDn
-pNrrAQDOKdLTrZTbxUluWaw6FH1M0AMV19Gm7taIRjdZ9SFJjQEAxBOSynwajKTs
-J1wYjxhGwQp/BedfJ4ArbLhz2oRSNQA=
-=0csS
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazPCIgAKCRCKA1G0maDn
+pHGbAP4vNsKOftEDo1k+rXRuKQO05ZONPfdetFb70XnJhb2AbwEAn0r1ejjKS7UK
+pYWZ9dh07j2UUd/RoQWcHfy6DA4GSwk=
+=jLou
 -----END PGP SIGNATURE-----

@@ -2,14 +2,14 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie-dev
 Components: main
-Date: Sat, 26 Dec 2026 21:18:13 +0000
+Date: Tue, 29 Dec 2026 14:22:25 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: trixie-dev
 SHA256:
- 7ef130b325d52b2514acadad3a76370cfdbd7a610a36b90ec8a7ea4b92d1aaa0            53066 main/binary-amd64/Packages
- ce76cea1c8b6c1fbd3ac0b87c6f83153226b54779b0aa420191827221c3dc13b            15885 main/binary-amd64/Packages.gz
- b0947a021d014c51fdf11bb63a2bf5dbac3ad7bb0a9c12b890cab70130a5a084            14440 main/binary-amd64/Packages.xz
- 5b96ea4826fc54ae20194178e98837fe249a8449e2d75f4ab1bbaaf0a0ae0e5a            52369 main/binary-arm64/Packages
- 9979bb6ed6d10de96f56314fce77b2c455f5f86f0af94f61e4e8fee5a103db7c            15657 main/binary-arm64/Packages.gz
- 29e6c038128a409e6ee58036eb06f5e861495ba9914ecda7a21961d6cacc14ff            14240 main/binary-arm64/Packages.xz
+ f9ecac02fe9cd2e534b6eae4f278a8f937d24e496535d99a4715d8b62bdd8111            53066 main/binary-amd64/Packages
+ 8dea2fe893b645b3c0c8ff77fbf9bebd719c2c9712f396e80d2ce55a2a38f2e6            15886 main/binary-amd64/Packages.gz
+ 99e298bd865ede1b4eea096f76b0050fcf70a2c89d77c5c6585ebc3e6aa022fa            14436 main/binary-amd64/Packages.xz
+ 3bead04855718a3f6659103ef0532e9cf532b4e72529c9b6648d743c0852e3d0            52369 main/binary-arm64/Packages
+ ffa58e249a05235761759587ea6df374a295f58b598a52ea4f63897626e74f65            15651 main/binary-arm64/Packages.gz
+ 4735a299ae5622778a35d898c4f1ddd1815dc4953dcb1138d7092ec8ef47944f            14236 main/binary-arm64/Packages.xz

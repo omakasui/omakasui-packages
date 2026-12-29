@@ -1036,21 +1036,21 @@ SHA1: 5be7dc7dc8925ee4a00116797ca83ff8f6f9f982
 SHA256: a95ffde78733564f81e71ba755be3e31b6fd497112a3fb9ded9f2e807b57cb5a
 
 Package: opencode
-Version: 2.6.7-1+resolute
+Version: 2.7.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 258560
+Installed-Size: 261952
 Depends: libc6 (>= 2.34)
 Section: utils
 Priority: optional
 Homepage: https://github.com/anomalyco/opencode
 Description: AI coding agent CLI and TUI.
  Supports multiple AI providers, MCP tools, and collaborative sessions.
-Filename: pool/opencode-2.6.7/opencode_2.6.7-1+resolute_arm64.deb
-Size: 104151386
-MD5sum: e8543ab3a26756f7d11af35c8663be6e
-SHA1: bfcfaac2cc8fa7d9cbd9e6612433eb62d9733b79
-SHA256: 09f8e57a1b06f00676942fef0f887d78940a81e531ce357877ad0f956b27ab41
+Filename: pool/opencode-2.7.0/opencode_2.7.0-1+resolute_arm64.deb
+Size: 105269832
+MD5sum: 9f13c116045ace3d135f6a786f7ad70d
+SHA1: 5836a1c11a399041f8859a49dd18d2a05a129e80
+SHA256: ef58963389fe7b9ca5b9ed782a036f0679cd5db630e79d621cd50aed08c57eaf
 
 Package: pinta
 Version: 3.1.2-1+resolute

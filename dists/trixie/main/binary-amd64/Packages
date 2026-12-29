@@ -1039,21 +1039,21 @@ SHA1: b05778f9576614de90f994b3170710bdfd593d37
 SHA256: ec18f1d7f5c22d93a3a457c79638bdff6f652273ba87fa33fc935ba829c682a9
 
 Package: opencode
-Version: 2.6.7-1+trixie
+Version: 2.7.0-1+trixie
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 264944
+Installed-Size: 268300
 Depends: libc6 (>= 2.34)
 Section: utils
 Priority: optional
 Homepage: https://github.com/anomalyco/opencode
 Description: AI coding agent CLI and TUI.
  Supports multiple AI providers, MCP tools, and collaborative sessions.
-Filename: pool/opencode-2.6.7/opencode_2.6.7-1+trixie_amd64.deb
-Size: 106546440
-MD5sum: 445953612e9282961407e9155454f657
-SHA1: dd118ce51a2634e64e8eb39d5328bfed546813c0
-SHA256: 34780f8abb55e642d6be3191f9f4418325de1e8885846cee5fff4966ff2e3e4d
+Filename: pool/opencode-2.7.0/opencode_2.7.0-1+trixie_amd64.deb
+Size: 107663662
+MD5sum: 284fca0f378e04d55e44c9ac7d7be3bb
+SHA1: 6cba600a39848b2baea1644065222a417419467b
+SHA256: 9b54c379225040e1f6fca89731af22853d4b0f12ed331d82467c91ebefa74f09
 
 Package: pinta
 Version: 3.1.2-1+trixie
