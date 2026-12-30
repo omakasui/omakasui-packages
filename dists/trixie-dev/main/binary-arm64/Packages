@@ -956,7 +956,7 @@ SHA1: f36968e3313a512e5a93476eea10119f0487247a
 SHA256: 7b28e19182d8f231c4612ff5d3977e5a51284448279870a9018a12c50e7b3bfd
 
 Package: niri
-Version: 26.12-1+trixie
+Version: 26.12-2+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 150308
@@ -973,11 +973,11 @@ Description: Scrollable-tiling Wayland compositor.
  .
  Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
  GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
-Filename: pool/niri-26.12/niri_26.12-1+trixie_arm64.deb
-Size: 24115946
-MD5sum: acf80c164289116163a922ab171811b9
-SHA1: a25262c68608d46a2f7ce0c2a11869e29f7ba9d4
-SHA256: 2eaa0d478fee46ba297fa428fe1706697f0dbe53f363dce299ec3926146e1e79
+Filename: pool/niri-26.12/niri_26.12-2+trixie_arm64.deb
+Size: 24115984
+MD5sum: 41f332cd45480bd35a398405fbe4b305
+SHA1: ab21b27368daa3e56387de2d157ea0b1af9a9e84
+SHA256: dfd4da23b46449f3afc5d77b47b464c55a92cc0ca7716b3ff466ae8af541615c
 
 Package: nvim
 Version: 0.13.0-1+trixie

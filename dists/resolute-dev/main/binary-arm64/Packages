@@ -956,7 +956,7 @@ SHA1: 8ff72e561238642e867ebb0719df638480ee67d0
 SHA256: 2da053cedadaa6e479ef25e412e301e6ada5270fd0dd4d0f23b9294b6cdb2e30
 
 Package: niri
-Version: 26.12-1+resolute
+Version: 26.12-2+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 150652
@@ -973,11 +973,11 @@ Description: Scrollable-tiling Wayland compositor.
  .
  Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
  GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
-Filename: pool/niri-26.12/niri_26.12-1+resolute_arm64.deb
-Size: 24176808
-MD5sum: 00ece081acf47e9f8ee5669ed6eda01b
-SHA1: 9c7cd304892b1520a62617c530439a5d57ff7a08
-SHA256: afcdb33f6e8d9007494324905022614aa06c4b5a966dd33004e9b8dfb3b0f4da
+Filename: pool/niri-26.12/niri_26.12-2+resolute_arm64.deb
+Size: 24176204
+MD5sum: 871deb684b2a1045e61814b30e91a2b2
+SHA1: a540a12e8b9ce5603f2e009212be6f68c39ba8f5
+SHA256: 34b0f0e2cec4196279f5bcedc48d6cb5b207d2aecbe89939f209357c19b8db80
 
 Package: nvim
 Version: 0.13.0-1+resolute
