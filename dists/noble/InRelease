@@ -5,7 +5,7 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble
 Components: main
-Date: Wed, 30 Dec 2026 02:31:08 +0000
+Date: Wed, 30 Dec 2026 13:44:32 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: noble
@@ -18,8 +18,8 @@ SHA256:
  80dfeb10a68a4d8ca53e0b1a75ed44d89790a3169c8cc0ae0efdb89bd719744a            12848 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazRs7AAKCRCKA1G0maDn
-pBZ4AQCVGM2qkaX2fa4zGsfTulxgWrszoANmPJZ8f/kW92aNyAEA6EnXqYgNT2z7
-OvOuHK19i3m/DRIko82RbcZm7zt/QgI=
-=kAhK
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazUKwAAKCRCKA1G0maDn
+pMTJAP9cyKk2fT19JjRXs1Dch6mokL/NrvCQW//uPZePggf7DAEA2q0pasx8ytJ0
+UUf7c+IUug1I5YtqSBKTW1RA77P3/w0=
+=kxTd
 -----END PGP SIGNATURE-----

@@ -1160,7 +1160,7 @@ SHA1: 085b14dfd6b35a0736f89973751bb52cf8b6bc35
 SHA256: 0b21e03461f814f52d44d310da64e9ab92e8aa89bbed4c994cc6c17ed8ab7c6f
 
 Package: tmux
-Version: 3.8a-1+resolute
+Version: 3.8b-1+resolute
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 1792
@@ -1174,11 +1174,11 @@ Homepage: https://github.com/tmux/tmux
 Description: Terminal multiplexer.
  Allows creating multiple terminal sessions within a single window,
  with persistent sessions that survive disconnections.
-Filename: pool/tmux-3.8a/tmux_3.8a-1+resolute_amd64.deb
-Size: 645236
-MD5sum: 38280818a40b46900d86434ec3dcd763
-SHA1: 8fc70ead7db7ad5678877c046cdb0bdf02d8e578
-SHA256: 928a9fcab9558d3792234c1ec7f979afce1f4224aff9429fc0d5f660ef39b052
+Filename: pool/tmux-3.8b/tmux_3.8b-1+resolute_amd64.deb
+Size: 645352
+MD5sum: 9f338ba4b8b12619876e14fd9bc6ba48
+SHA1: fc90aa9508bea5c8901507a5b62dacaeaf2c5b51
+SHA256: c5a40b2a9875e0f9257f2b058f1ae29e839ea42ba7af5bfe7f2786c0e5523e37
 
 Package: ufw-docker
 Version: 251123-1+resolute

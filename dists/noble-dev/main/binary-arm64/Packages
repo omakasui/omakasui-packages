@@ -1099,7 +1099,7 @@ SHA1: 228aa0d20ea9309ea41864b3f82ea4ea6b2e1770
 SHA256: 016153d6e6223c7d54975e58681fae0618eafba51e1306a5bb533fca05a097e1
 
 Package: tmux
-Version: 3.8a-1+noble
+Version: 3.8b-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 1828
@@ -1113,11 +1113,11 @@ Homepage: https://github.com/tmux/tmux
 Description: Terminal multiplexer.
  Allows creating multiple terminal sessions within a single window,
  with persistent sessions that survive disconnections.
-Filename: pool/tmux-3.8a/tmux_3.8a-1+noble_arm64.deb
-Size: 617306
-MD5sum: 8e3630a7b34eead33e384094a6f46429
-SHA1: 825e9e4af64cd48ebc8f8591a2f999434ebd7ea3
-SHA256: afa2d6e066c5ff6ad0b68a48cd6246c6fc3c51dc0fb25f30795a482812ec2f88
+Filename: pool/tmux-3.8b/tmux_3.8b-1+noble_arm64.deb
+Size: 618132
+MD5sum: b8e02c10adfb10293f3be136d00236ca
+SHA1: 59995b288cfa8c163749711400a682236e985736
+SHA256: 2799f60e7730f0a09b9c0a862a36d53904f33c7b6be50c9855f81dcb8400fe7b
 
 Package: ufw-docker
 Version: 251123-1+noble

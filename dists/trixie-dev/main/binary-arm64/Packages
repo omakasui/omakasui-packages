@@ -1140,7 +1140,7 @@ SHA1: c76129deb3c1187f37df5f2894c5a5020cf6bc28
 SHA256: a912c8cb067e4d8f5d34d1119d5e4ce4b41637c6b77d3f3639ac2f5b1787aee7
 
 Package: tmux
-Version: 3.8a-1+trixie
+Version: 3.8b-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 1768
@@ -1154,11 +1154,11 @@ Homepage: https://github.com/tmux/tmux
 Description: Terminal multiplexer.
  Allows creating multiple terminal sessions within a single window,
  with persistent sessions that survive disconnections.
-Filename: pool/tmux-3.8a/tmux_3.8a-1+trixie_arm64.deb
-Size: 605650
-MD5sum: 608fabb610634ebc5a2f890d151a2536
-SHA1: acc8b6606bd81c7b205d46274163b1facb684f25
-SHA256: 8b4e134543423f71f59a1e3c30985ef7f096092146e61b5c468f783f462cb1f9
+Filename: pool/tmux-3.8b/tmux_3.8b-1+trixie_arm64.deb
+Size: 609934
+MD5sum: eeff13c6d58cddc4fb2666a2ff629cf7
+SHA1: 0b57ff66b8f0ef75dd227fe0e9dd6c16ee7bc885
+SHA256: 4d0b138fcd5a273a270ba1f53991dd9c688a9edf79e3853c0bba37a6f7ab5e44
 
 Package: ufw-docker
 Version: 251123-1+trixie
