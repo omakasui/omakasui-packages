@@ -67,6 +67,18 @@ RUN curl -fsSL \
 
 WORKDIR /build/niri
 
+# trixie only: GTK 4.18 crashes at startup with linux-dmabuf v6, so niri offers v5 there.
+# Upstream leaves this patch to the distributions: https://github.com/niri-wm/niri/issues/4586
+RUN if [[ "${SUITE}" == "trixie" ]]; then \
+      set -e; \
+      cargo fetch --locked; \
+      DMABUF_MODULE=$(echo "${CARGO_HOME}"/git/checkouts/smithay-*/*/src/wayland/dmabuf/mod.rs); \
+      DMABUF_V6="if default_feedback.is_some() { 6 } else { 3 }"; \
+      DMABUF_V5="if default_feedback.is_some() { 5 } else { 3 }"; \
+      grep -qF "${DMABUF_V6}" "${DMABUF_MODULE}" || { echo "linux-dmabuf version not found in Smithay" >&2; exit 1; }; \
+      sed -i "s/${DMABUF_V6}/${DMABUF_V5}/" "${DMABUF_MODULE}"; \
+    fi
+
 # No .git in the tarball, so build.rs can't resolve the commit hash. Set it here or the build fails.
 ARG REVISION=1
 RUN export NIRI_BUILD_VERSION_STRING="${VERSION}-${REVISION}+${SUITE}" && \
