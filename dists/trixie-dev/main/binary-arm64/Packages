@@ -589,7 +589,7 @@ SHA1: 602dfbe316be7eaa3710dfe4413fa2eda224f829
 SHA256: 278e77e91c71e1f60ef20d48e652ab5d1c140b7e3f7400d45a9b3440dba705ae
 
 Package: fastfetch
-Version: 2.73.1-1+trixie
+Version: 2.74.0-1+trixie
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -598,12 +598,12 @@ Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
 Section: utils
-Installed-Size: 4524
-Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+trixie_arm64.deb
-Size: 1042790
-MD5sum: 5669ef0e7fb03e9d730e0ba9fe3f8373
-SHA1: 3bd46ef319e719291ef6cced496b2505215b9b7e
-SHA256: d7812d701d882378c3e265f77782a69be296603d40c0edd5cd4113c4880fb419
+Installed-Size: 4584
+Filename: pool/fastfetch-2.74.0/fastfetch_2.74.0-1+trixie_arm64.deb
+Size: 1080756
+MD5sum: 304056acc000c843a71c180a014ebd8f
+SHA1: 9047b08a162ceff4abfea5249de56e0dd1955367
+SHA256: 9b123916aaaad591b245769d3b3eed61c36c64ec3feef05e80de12d5acc9d577
 
 Package: fonts-cascadia-mono-nf
 Version: 3.5.1-1+trixie

@@ -589,7 +589,7 @@ SHA1: 50898d38defec8d0209abee9b1f15325b9c6e51d
 SHA256: d3fc652452054be7a9978f6f600be13aa1da49f98ff755f56ba98b0486300ed5
 
 Package: fastfetch
-Version: 2.73.1-1+resolute
+Version: 2.74.0-1+resolute
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -598,12 +598,12 @@ Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
 Section: utils
-Installed-Size: 4524
-Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+resolute_arm64.deb
-Size: 1042794
-MD5sum: 0c47214c9516d29e494b2f18eea32157
-SHA1: ef14ee9f14620efb2174f6e7144718d5b4eed508
-SHA256: c43d923b5fc7b285c3963a8da04f79abbcb4671360bbfbc71024180535e456b2
+Installed-Size: 4584
+Filename: pool/fastfetch-2.74.0/fastfetch_2.74.0-1+resolute_arm64.deb
+Size: 1080750
+MD5sum: 18a5490723a1f1e48ec275d37bcf88e2
+SHA1: e41e292b052497bd2b0ce19fa3411f1d885f54c3
+SHA256: bbeda1fb8fec66f9f78133138d09224bd97c6b186ad0c360eb939076437cad7c
 
 Package: fonts-cascadia-mono-nf
 Version: 3.5.1-1+resolute
