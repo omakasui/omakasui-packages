@@ -1,3 +1,20 @@
+Package: adw-gtk3
+Version: 6.5-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2584
+Section: gnome
+Priority: optional
+Homepage: https://github.com/lassekongo83/adw-gtk3
+Description: Unofficial GTK 3 port of the libadwaita theme.
+ Makes GTK 3 applications match the look of libadwaita ones. Ships the light
+ (adw-gtk3) and dark (adw-gtk3-dark) variants.
+Filename: pool/adw-gtk3-6.5/adw-gtk3_6.5-1+noble_all.deb
+Size: 124532
+MD5sum: bee411ef6792ddfb5f69f20c5b369269
+SHA1: 46ac3b9ace54ba307c4f49833d97d3944641829b
+SHA256: 5d1ce7c5a5a7dc299bc3fb794d10d611073d4533a7fa29ae68f3638fd59785fd
+
 Package: alacritty
 Version: 0.17.0-1+noble
 Architecture: arm64
@@ -572,7 +589,7 @@ SHA1: 107dcff2d36135cfce21191688cebaec8b2df4c3
 SHA256: fb9a5d24f54760742db4d3594d84de8f17e54f008d6dcaa6e59a05bf7448e7e3
 
 Package: fastfetch
-Version: 2.73.1-1+noble
+Version: 2.74.0-1+noble
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -581,12 +598,12 @@ Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
 Section: utils
-Installed-Size: 4524
-Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+noble_arm64.deb
-Size: 1042796
-MD5sum: aa76f7dd64454cf8736489f03332f94d
-SHA1: 2df6297cd3d944021efb1a98e0f1f65c6f148e9e
-SHA256: d922e0c28fa9dc09af76c33646fca08ea5e4dd8fce76a6b6d14ba2f30c9effec
+Installed-Size: 4584
+Filename: pool/fastfetch-2.74.0/fastfetch_2.74.0-1+noble_arm64.deb
+Size: 1080728
+MD5sum: bdaf431ff4c50f73d77949ead8b97a04
+SHA1: a712b6aae3c8d0af134303fc37a872b4e06cb33d
+SHA256: 81f098c0b60c908e0d0ef0fd01ad07af76ccbf6afa13ed1f51e3aff89991d216
 
 Package: fonts-cascadia-mono-nf
 Version: 3.5.1-1+noble
@@ -657,10 +674,10 @@ SHA1: 0e856f1b6d370b08308e29b0da2225dfb8be7b78
 SHA256: 0a5308b5e4d0d847f7535d3c1c1d557f97d66b153419861542a524d1837af5aa
 
 Package: fzf
-Version: 0.76.0-1+noble
+Version: 0.77.0-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5264
+Installed-Size: 5456
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -670,11 +687,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.76.0/fzf_0.76.0-1+noble_arm64.deb
-Size: 1777496
-MD5sum: 5cd96de85aada17a9d5497789b5da140
-SHA1: 116e3d030ef782bbb0a9dfce226151ada1244ee3
-SHA256: 54b2321f86a82f4a4f74491cf25f7991010fc8f52c37bef0762fef6d8beb64f2
+Filename: pool/fzf-0.77.0/fzf_0.77.0-1+noble_arm64.deb
+Size: 1805446
+MD5sum: 2e72cc28ec005a63d06d213988be2998
+SHA1: 7af9c1dfbe6de9c7c80793562c556ba7ced73036
+SHA256: 90df7addf215e35a35990feeb43aadc48b74914c1ce55c110ab390326150c52f
 
 Package: gh
 Version: 2.108.0-1+noble
@@ -783,21 +800,21 @@ SHA1: f150e96c9fec8baedf24bd6d842eb5eedbc7c4a5
 SHA256: 63d5860bb35e20ea79afac171e9b129b48fccd68899c9aa210f8f5a67ae5c005
 
 Package: lazygit
-Version: 0.68.0-1+noble
+Version: 0.69.0-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 19984
+Installed-Size: 20944
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+noble_arm64.deb
-Size: 5653182
-MD5sum: 72e848f07ae8e1081fa93cc5d7889153
-SHA1: 3195fc7ed3404559fedc1421a1443160750077a4
-SHA256: 8535b4816981dad32e106c4a7cac33195e1fb318fb826d1dcb8b6dedfeafe4ff
+Filename: pool/lazygit-0.69.0/lazygit_0.69.0-1+noble_arm64.deb
+Size: 5871624
+MD5sum: 808c4204aa2c33322b25ed785e3bf928
+SHA1: 9fe4bb924f9eab2248426dc1ed2cce1fbfccd3de
+SHA256: b323fa5a3cccb529543e132a560982a6cf3ce3a651d329d3148152bf73a657c3
 
 Package: libghostty-vt-dev
 Version: 1.3.1-1+noble
@@ -898,13 +915,13 @@ SHA1: eae17a3707ddba13037505aca56e3d37bb45befd
 SHA256: b47a4b15589d1817699d57efaa1dbaaafe489bc2afc875b823feb5cb7cc932b8
 
 Package: niri
-Version: 26.04-1+noble
+Version: 26.12-2+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 35464
+Installed-Size: 150020
 Depends: libc6 (>= 2.39), libcairo2 (>= 1.4.10), libdisplay-info1 (>= 0.1.1), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.21.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
-Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
- gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome, xdg-desktop-portal-gtk,
+ gnome-keyring, gnome-control-center, libegl-mesa0, libgl1-mesa-dri
 Suggests: fuzzel, mako-notifier, alacritty
 Section: x11
 Priority: optional
@@ -915,11 +932,11 @@ Description: Scrollable-tiling Wayland compositor.
  .
  Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
  GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
-Filename: pool/niri-26.04/niri_26.04-1+noble_arm64.deb
-Size: 7687816
-MD5sum: e00459d02ce77cffd4f15d54d9a71173
-SHA1: 1b3589fc517dab27859f0dfcaec75dacc76c4615
-SHA256: a8d6cd3aa4fd255f44881e752eb818afd585cbeb507b2e48e292f98e0f0f020b
+Filename: pool/niri-26.12/niri_26.12-2+noble_arm64.deb
+Size: 24089362
+MD5sum: 41cccf2cb735211cf9fad8337c13dbc6
+SHA1: 4fd942c7db1bcbbad05b4cce47ffdcea5ade8c8f
+SHA256: 78a3c07aa488a2dcf3d6534acb9a010c93c024c42186a8c83b176f2556a3ff07
 
 Package: nvim
 Version: 0.13.0-1+noble
@@ -1082,7 +1099,7 @@ SHA1: 228aa0d20ea9309ea41864b3f82ea4ea6b2e1770
 SHA256: 016153d6e6223c7d54975e58681fae0618eafba51e1306a5bb533fca05a097e1
 
 Package: tmux
-Version: 3.8a-1+noble
+Version: 3.8b-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 1828
@@ -1096,11 +1113,11 @@ Homepage: https://github.com/tmux/tmux
 Description: Terminal multiplexer.
  Allows creating multiple terminal sessions within a single window,
  with persistent sessions that survive disconnections.
-Filename: pool/tmux-3.8a/tmux_3.8a-1+noble_arm64.deb
-Size: 617306
-MD5sum: 8e3630a7b34eead33e384094a6f46429
-SHA1: 825e9e4af64cd48ebc8f8591a2f999434ebd7ea3
-SHA256: afa2d6e066c5ff6ad0b68a48cd6246c6fc3c51dc0fb25f30795a482812ec2f88
+Filename: pool/tmux-3.8b/tmux_3.8b-1+noble_arm64.deb
+Size: 618132
+MD5sum: b8e02c10adfb10293f3be136d00236ca
+SHA1: 59995b288cfa8c163749711400a682236e985736
+SHA256: 2799f60e7730f0a09b9c0a862a36d53904f33c7b6be50c9855f81dcb8400fe7b
 
 Package: ufw-docker
 Version: 251123-1+noble

@@ -1,3 +1,20 @@
+Package: adw-gtk3
+Version: 6.5-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2584
+Section: gnome
+Priority: optional
+Homepage: https://github.com/lassekongo83/adw-gtk3
+Description: Unofficial GTK 3 port of the libadwaita theme.
+ Makes GTK 3 applications match the look of libadwaita ones. Ships the light
+ (adw-gtk3) and dark (adw-gtk3-dark) variants.
+Filename: pool/adw-gtk3-6.5/adw-gtk3_6.5-1+resolute_all.deb
+Size: 124522
+MD5sum: 7b8cfa1cd8664fc9a1565049d8ffb6b9
+SHA1: e1780428baf3e3fd0a34adea30d97977fdcacaba
+SHA256: 563eaaa88e61f80a600efc062af0ac15bb8ebc691a936b9c7b9ec93324c543d2
+
 Package: alacritty
 Version: 0.17.0-1+resolute
 Architecture: arm64
@@ -572,7 +589,7 @@ SHA1: 50898d38defec8d0209abee9b1f15325b9c6e51d
 SHA256: d3fc652452054be7a9978f6f600be13aa1da49f98ff755f56ba98b0486300ed5
 
 Package: fastfetch
-Version: 2.73.1-1+resolute
+Version: 2.74.0-1+resolute
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -581,12 +598,12 @@ Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
 Section: utils
-Installed-Size: 4524
-Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+resolute_arm64.deb
-Size: 1042794
-MD5sum: 0c47214c9516d29e494b2f18eea32157
-SHA1: ef14ee9f14620efb2174f6e7144718d5b4eed508
-SHA256: c43d923b5fc7b285c3963a8da04f79abbcb4671360bbfbc71024180535e456b2
+Installed-Size: 4584
+Filename: pool/fastfetch-2.74.0/fastfetch_2.74.0-1+resolute_arm64.deb
+Size: 1080750
+MD5sum: 18a5490723a1f1e48ec275d37bcf88e2
+SHA1: e41e292b052497bd2b0ce19fa3411f1d885f54c3
+SHA256: bbeda1fb8fec66f9f78133138d09224bd97c6b186ad0c360eb939076437cad7c
 
 Package: fonts-cascadia-mono-nf
 Version: 3.5.1-1+resolute
@@ -698,10 +715,10 @@ SHA1: d3978d46baa3d074534083bbc48a397ee42d9b6a
 SHA256: e38722d1739a4b9f32ae1baa4b52d2e4119cdcbaf480d7530da9c5309984c9df
 
 Package: fzf
-Version: 0.76.0-1+resolute
+Version: 0.77.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5264
+Installed-Size: 5456
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -711,11 +728,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.76.0/fzf_0.76.0-1+resolute_arm64.deb
-Size: 1777750
-MD5sum: d72397b815829ad24927b24af083be64
-SHA1: e91d236397ea73a1d06d26f6f00437085b6a3d3d
-SHA256: 14e2219a484e17aef8db908a94903f170f06e08809d1878bd7b0da226e8e14d7
+Filename: pool/fzf-0.77.0/fzf_0.77.0-1+resolute_arm64.deb
+Size: 1805448
+MD5sum: 1272fe72c40e5c3ca1018c470618c856
+SHA1: 82d92f6815acb256a8aceb094bcdbcf98719f0dc
+SHA256: 6437a5393cf4a5b1f452418cce15507381c969c033bf41fa85bfb99a8bac1729
 
 Package: gh
 Version: 2.108.0-1+resolute
@@ -824,21 +841,21 @@ SHA1: 840090adb800ccef67fcc4601e06e431d68a2975
 SHA256: e9638d8f0093fa8ce47135865a630eee7e83d91a4e8e28c0cef34376ad71119f
 
 Package: lazygit
-Version: 0.68.0-1+resolute
+Version: 0.69.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 19984
+Installed-Size: 20944
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+resolute_arm64.deb
-Size: 5653216
-MD5sum: 870fdb2541d080f6276b159b2a979530
-SHA1: 5ba49179c8b45157fde8bbd41e0b64883338feb1
-SHA256: 23c28be937e7708eafc7c0bdf57c520e686c24888d4ac64bdf6730b3cfbef339
+Filename: pool/lazygit-0.69.0/lazygit_0.69.0-1+resolute_arm64.deb
+Size: 5871632
+MD5sum: c75a97e03b6c5e23fe4d627c27591f26
+SHA1: 52c51922ccf29d7a0079239957af66682eb09c2e
+SHA256: 8481d3804e02e1e74859b5359d1005f35a7f541e125e3097a4c55011e6ec18bb
 
 Package: libghostty-vt-dev
 Version: 1.4.0-1+resolute
@@ -939,13 +956,13 @@ SHA1: 8ff72e561238642e867ebb0719df638480ee67d0
 SHA256: 2da053cedadaa6e479ef25e412e301e6ada5270fd0dd4d0f23b9294b6cdb2e30
 
 Package: niri
-Version: 26.04-1+resolute
+Version: 26.12-2+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 35364
+Installed-Size: 150652
 Depends: libc6 (>= 2.43), libcairo2 (>= 1.4.10), libdisplay-info3 (>= 0.3.0), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.30.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
-Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
- gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome, xdg-desktop-portal-gtk,
+ gnome-keyring, gnome-control-center, libegl-mesa0, libgl1-mesa-dri
 Suggests: fuzzel, mako-notifier, alacritty
 Section: x11
 Priority: optional
@@ -956,11 +973,11 @@ Description: Scrollable-tiling Wayland compositor.
  .
  Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
  GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
-Filename: pool/niri-26.04/niri_26.04-1+resolute_arm64.deb
-Size: 7726924
-MD5sum: b70266dc6e19b5a48b4928c6f52c2cda
-SHA1: ee3f93c773945ce42e5d984639048674b4e5e934
-SHA256: 47861b4cce5b95e224fe59bafe574d6284d925d53bccc3d9c93b1896b5e2a77b
+Filename: pool/niri-26.12/niri_26.12-2+resolute_arm64.deb
+Size: 24176204
+MD5sum: 871deb684b2a1045e61814b30e91a2b2
+SHA1: a540a12e8b9ce5603f2e009212be6f68c39ba8f5
+SHA256: 34b0f0e2cec4196279f5bcedc48d6cb5b207d2aecbe89939f209357c19b8db80
 
 Package: nvim
 Version: 0.13.0-1+resolute
@@ -1123,10 +1140,10 @@ SHA1: 5763ba4656e5ae3128eb76b3b253119d09abe2f5
 SHA256: ee568e0d2419b274b845be4a5253b7c5e713a03ab48aa5c739dbf8adbf5dd950
 
 Package: tmux
-Version: 3.8a-1+resolute
+Version: 3.8b-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 1764
+Installed-Size: 1828
 Depends: libc6 (>= 2.42), libtinfo6 (>= 6.5)
 Conflicts: tmux
 Replaces: tmux
@@ -1137,11 +1154,11 @@ Homepage: https://github.com/tmux/tmux
 Description: Terminal multiplexer.
  Allows creating multiple terminal sessions within a single window,
  with persistent sessions that survive disconnections.
-Filename: pool/tmux-3.8a/tmux_3.8a-1+resolute_arm64.deb
-Size: 619086
-MD5sum: b103eefd249426d5ca9ed67ba9ef0f74
-SHA1: 8ce766640ad9ed880cc3f16d4219edb38bd051ac
-SHA256: ad8c50c44d2327a9fd311616b53c73472ad967d0095cccdbc7682332aaebabd8
+Filename: pool/tmux-3.8b/tmux_3.8b-1+resolute_arm64.deb
+Size: 619586
+MD5sum: 41cc9502b1b12e52d37b5e522707dee3
+SHA1: 514557ecfa174154e0aafe74f57aff0aa51f39b6
+SHA256: 50435c13229280351436c92fbb0ad1b71b65df67bfef16ece41159bdc499f577
 
 Package: ufw-docker
 Version: 251123-1+resolute

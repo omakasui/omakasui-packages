@@ -1,3 +1,20 @@
+Package: adw-gtk3
+Version: 6.5-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2584
+Section: gnome
+Priority: optional
+Homepage: https://github.com/lassekongo83/adw-gtk3
+Description: Unofficial GTK 3 port of the libadwaita theme.
+ Makes GTK 3 applications match the look of libadwaita ones. Ships the light
+ (adw-gtk3) and dark (adw-gtk3-dark) variants.
+Filename: pool/adw-gtk3-6.5/adw-gtk3_6.5-1+trixie_all.deb
+Size: 124542
+MD5sum: 3812a276efa747f3db96f4c8948e6cc1
+SHA1: 40c71503592703c260a4273f0a2930ec4668c132
+SHA256: 0034b62d13d987ef5da1e53f293fea3b2057b8125f2cb641f194486acac557e6
+
 Package: alacritty
 Version: 0.17.0-1+trixie
 Architecture: arm64
@@ -572,7 +589,7 @@ SHA1: 602dfbe316be7eaa3710dfe4413fa2eda224f829
 SHA256: 278e77e91c71e1f60ef20d48e652ab5d1c140b7e3f7400d45a9b3440dba705ae
 
 Package: fastfetch
-Version: 2.73.1-1+trixie
+Version: 2.74.0-1+trixie
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -581,12 +598,12 @@ Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
 Section: utils
-Installed-Size: 4524
-Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+trixie_arm64.deb
-Size: 1042790
-MD5sum: 5669ef0e7fb03e9d730e0ba9fe3f8373
-SHA1: 3bd46ef319e719291ef6cced496b2505215b9b7e
-SHA256: d7812d701d882378c3e265f77782a69be296603d40c0edd5cd4113c4880fb419
+Installed-Size: 4584
+Filename: pool/fastfetch-2.74.0/fastfetch_2.74.0-1+trixie_arm64.deb
+Size: 1080756
+MD5sum: 304056acc000c843a71c180a014ebd8f
+SHA1: 9047b08a162ceff4abfea5249de56e0dd1955367
+SHA256: 9b123916aaaad591b245769d3b3eed61c36c64ec3feef05e80de12d5acc9d577
 
 Package: fonts-cascadia-mono-nf
 Version: 3.5.1-1+trixie
@@ -698,10 +715,10 @@ SHA1: 2c9c6435c1a9e193477aa163456b676428d88427
 SHA256: 508cbcae05fd2215d7d4362ed8a28e2fde24ab1e70a76faa2de599015ef3791b
 
 Package: fzf
-Version: 0.76.0-1+trixie
+Version: 0.77.0-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5264
+Installed-Size: 5456
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -711,11 +728,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.76.0/fzf_0.76.0-1+trixie_arm64.deb
-Size: 1777738
-MD5sum: 80963a0ff9fc4c6d3d4085c1283f992d
-SHA1: a9448746b9692f9a52aa348c6ddbaa81a7829e9f
-SHA256: c08dcee19d1087c877f84d8bc631ca2ed7fdb2f6df36cbfd12f538df9c9a84b0
+Filename: pool/fzf-0.77.0/fzf_0.77.0-1+trixie_arm64.deb
+Size: 1805450
+MD5sum: 37b393111d7f34af9911821c5dece1e9
+SHA1: f0e225f0fb065757cd9d5add892591de9bbdb6e2
+SHA256: 2d5e168013e0faa4357c74bfb19e91c19d992e7ea5cad99ce547e40577c63716
 
 Package: gh
 Version: 2.108.0-1+trixie
@@ -824,21 +841,21 @@ SHA1: bb63c026bc7c0b521807abc7c1947bb20b4a9829
 SHA256: c4a731f8883ec8da99d0ff1551d42e78d75a785cb7baa8437227dda02ba07283
 
 Package: lazygit
-Version: 0.68.0-1+trixie
+Version: 0.69.0-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 19984
+Installed-Size: 20944
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+trixie_arm64.deb
-Size: 5650388
-MD5sum: 2fe3900eaf3439437913f634b414b307
-SHA1: 1b06a195809b155679e308364adfdcc62c853952
-SHA256: 3e43075e78da3d30fc98d6e6b800e10e3b3dc6589662c8e2e4183e43f3558201
+Filename: pool/lazygit-0.69.0/lazygit_0.69.0-1+trixie_arm64.deb
+Size: 5871480
+MD5sum: 38acfd5967b2bdffa7ae8c1119f8ff26
+SHA1: 1594b52e00a63678c52f2b6a1c0e0c9eb7fb529d
+SHA256: 7ceb96ed808f17f36de166ebfb9ded0ee2c2a7898ae3de70571c539bdce22370
 
 Package: libghostty-vt-dev
 Version: 1.4.0-1+trixie
@@ -939,13 +956,13 @@ SHA1: f36968e3313a512e5a93476eea10119f0487247a
 SHA256: 7b28e19182d8f231c4612ff5d3977e5a51284448279870a9018a12c50e7b3bfd
 
 Package: niri
-Version: 26.04-1+trixie
+Version: 26.12-2+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 35464
+Installed-Size: 150308
 Depends: libc6 (>= 2.39), libcairo2 (>= 1.4.10), libdisplay-info2 (>= 0.2.0), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.21.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
-Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
- gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome, xdg-desktop-portal-gtk,
+ gnome-keyring, gnome-control-center, libegl-mesa0, libgl1-mesa-dri
 Suggests: fuzzel, mako-notifier, alacritty
 Section: x11
 Priority: optional
@@ -956,11 +973,11 @@ Description: Scrollable-tiling Wayland compositor.
  .
  Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
  GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
-Filename: pool/niri-26.04/niri_26.04-1+trixie_arm64.deb
-Size: 7712222
-MD5sum: 4e7badcc441cf13d5ba4aa6d80eec811
-SHA1: 799db80fa3561f156d61c2ead0090acfd12683ce
-SHA256: 6a94f253ebff93db21adb8bb2b03cef3159a52ad2c292bafd463ed866d41fd49
+Filename: pool/niri-26.12/niri_26.12-2+trixie_arm64.deb
+Size: 24115984
+MD5sum: 41f332cd45480bd35a398405fbe4b305
+SHA1: ab21b27368daa3e56387de2d157ea0b1af9a9e84
+SHA256: dfd4da23b46449f3afc5d77b47b464c55a92cc0ca7716b3ff466ae8af541615c
 
 Package: nvim
 Version: 0.13.0-1+trixie
@@ -1123,7 +1140,7 @@ SHA1: c76129deb3c1187f37df5f2894c5a5020cf6bc28
 SHA256: a912c8cb067e4d8f5d34d1119d5e4ce4b41637c6b77d3f3639ac2f5b1787aee7
 
 Package: tmux
-Version: 3.8a-1+trixie
+Version: 3.8b-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 1768
@@ -1137,11 +1154,11 @@ Homepage: https://github.com/tmux/tmux
 Description: Terminal multiplexer.
  Allows creating multiple terminal sessions within a single window,
  with persistent sessions that survive disconnections.
-Filename: pool/tmux-3.8a/tmux_3.8a-1+trixie_arm64.deb
-Size: 605650
-MD5sum: 608fabb610634ebc5a2f890d151a2536
-SHA1: acc8b6606bd81c7b205d46274163b1facb684f25
-SHA256: 8b4e134543423f71f59a1e3c30985ef7f096092146e61b5c468f783f462cb1f9
+Filename: pool/tmux-3.8b/tmux_3.8b-1+trixie_arm64.deb
+Size: 609934
+MD5sum: eeff13c6d58cddc4fb2666a2ff629cf7
+SHA1: 0b57ff66b8f0ef75dd227fe0e9dd6c16ee7bc885
+SHA256: 4d0b138fcd5a273a270ba1f53991dd9c688a9edf79e3853c0bba37a6f7ab5e44
 
 Package: ufw-docker
 Version: 251123-1+trixie

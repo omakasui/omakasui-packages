@@ -5,21 +5,21 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute
 Components: main
-Date: Thu, 31 Dec 2026 04:20:23 +0000
+Date: Thu, 31 Dec 2026 07:51:34 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: resolute
 SHA256:
- 63ad35b9fbcd39e8d923f61c646ea5f87e55baa9841aeca1fb62d67a737d7ce0            49145 main/binary-amd64/Packages
- 8655e76d58eae9d103469e19e57b0d0ea0937e7628554a520a0ea6185971553e            14813 main/binary-amd64/Packages.gz
- ea6344f980882e9ff353a2b468679b1e054a8b4da40ea1d592ffc2ca53f20d4b            13524 main/binary-amd64/Packages.xz
- 3778e8ca306a623207ecb223ce2d6e91cb8432f81a56a9a99cddb228e507e9dd            48444 main/binary-arm64/Packages
- 29389eb3a78dafc747346b650b26c0437a6133b1a5278ba70ecb388995c41953            14552 main/binary-arm64/Packages.gz
- 42281df03c8649190c66cacd6edc0cda1827d3fe31bee3deea236008e98f6e55            13324 main/binary-arm64/Packages.xz
+ b6558c44ddd63ac7f24783d9b2c1925c03865ce134ce9d25261c936dc07af7d6            49798 main/binary-amd64/Packages
+ e366853513ead669c0f41a5378ee113b3a0be71de1259801f08e61ba8b19987f            15077 main/binary-amd64/Packages.gz
+ 65909ae6606a99063772bcbe69d112549286435410e7257e3a9562126e249aca            13748 main/binary-amd64/Packages.xz
+ 0823a67c61dfc03434ca819ad356bc8dfde4729deb4e8a62bde8d6436a10fae7            49097 main/binary-arm64/Packages
+ b64ed3053a2c8ca1249ce157e98b42d9f09f603e36ce279f2b4bf48368d04ac7            14809 main/binary-arm64/Packages.gz
+ 9d2a9e1052e8dcce303fdc5c1bafd96ef76325120f8d23f641a2e0a8908415b8            13540 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazXYBwAKCRCKA1G0maDn
-pFfjAQD3XRZ8EOAKrwHilOCzMUcnb+kGYVLSkQyF6kfmIGd83gD+PzOLYAqwScPb
-bKEwgMmdSanGQggeT/Eo5+3eW2164wk=
-=/wLP
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCazYJhgAKCRCKA1G0maDn
+pD7yAQCxHNopK/PA4GNEiqicznGK6+WN2kggSqXTnqFzYK2isAEAyK4fUjmfMn8b
+gXMoTO8Yg3vOyillm48z82oGICP3zQo=
+=suWK
 -----END PGP SIGNATURE-----
